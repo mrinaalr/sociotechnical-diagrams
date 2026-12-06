@@ -1,0 +1,45 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix uco-core: <https://ontology.unifiedcyberontology.org/uco/core/> .
+@prefix uco-action: <https://ontology.unifiedcyberontology.org/uco/action/> .
+@prefix uco-identity: <https://ontology.unifiedcyberontology.org/uco/identity/> .
+@prefix uco-observable: <https://ontology.unifiedcyberontology.org/uco/observable/> .
+@prefix cacontology-platforms: <https://cacontology.projectvic.org/platforms#> .
+@prefix cacontology-infrastructure: <https://cacontology.projectvic.org/infrastructure#> .
+@prefix cacontology-synthesis: <https://cacontology.projectvic.org/synthesis#> .
+@prefix fd: <https://example.org/feynman-diagrams/> .
+
+# D3. Times are ordinal: the diagram fixes order, not dates.
+
+<https://example.org/feynman-diagrams/d3/account-8a62044e-befe-57a0-8f03-455e241ae864> a uco-identity:Person .
+<https://example.org/feynman-diagrams/d3/user-33506af5-2527-53ad-82d7-66a118069492> a uco-identity:Person .
+<https://example.org/feynman-diagrams/d3/operator-1f87aae4-2514-5521-8476-9e6ed23e5085> a uco-identity:Person .
+<https://example.org/feynman-diagrams/d3/region-platform-4d4e932c-166e-50e4-a266-1c6045c2575b> a cacontology-platforms:SocialMediaPlatform ;
+    uco-core:name "platform" .
+<https://example.org/feynman-diagrams/d3/cap-post-68ef2703-51c6-5a4e-a95f-55f0addbd570> a cacontology-platforms:DistributionInfrastructure .
+<https://example.org/feynman-diagrams/d3/cap-report-93ae69c0-fa3d-55a0-96c4-4ed64577220a> a fd:Report .
+<https://example.org/feynman-diagrams/d3/cap-moderation-f9a817b4-7a3b-5a7b-adbc-d0465885cad9> a fd:Moderation .
+<https://example.org/feynman-diagrams/d3/e1.0-4cbcad89-cded-5001-b347-98850ace3729> a uco-action:Action ;
+    uco-action:performer <https://example.org/feynman-diagrams/d3/account-8a62044e-befe-57a0-8f03-455e241ae864> ;
+    uco-action:object <https://example.org/feynman-diagrams/d3/object-1.0-1dda6997-8d85-5608-b806-17028ff2f42d> ;
+    uco-action:instrument <https://example.org/feynman-diagrams/d3/region-platform-4d4e932c-166e-50e4-a266-1c6045c2575b>, <https://example.org/feynman-diagrams/d3/cap-post-68ef2703-51c6-5a4e-a95f-55f0addbd570> ;
+    uco-action:startTime "2026-01-01T00:00:01Z"^^xsd:dateTime ;
+    fd:propagatorKind "contact" .
+<https://example.org/feynman-diagrams/d3/object-1.0-1dda6997-8d85-5608-b806-17028ff2f42d> a uco-observable:Message .
+<https://example.org/feynman-diagrams/d3/e2.3-9848e0e4-bb09-5f24-b7dd-ed75dc3d9f3d> a uco-core:Relationship ;
+    uco-core:source <https://example.org/feynman-diagrams/d3/user-33506af5-2527-53ad-82d7-66a118069492> ;
+    uco-core:target <https://example.org/feynman-diagrams/d3/operator-1f87aae4-2514-5521-8476-9e6ed23e5085> ;
+    uco-core:isDirectional true ;
+    uco-core:kindOfRelationship "report" ;
+    fd:propagatorKind "data" .
+<https://example.org/feynman-diagrams/d3/e3.6-da047d08-b1ba-546c-8052-2364e3f525cc> a uco-action:Action ;
+    uco-action:performer <https://example.org/feynman-diagrams/d3/operator-1f87aae4-2514-5521-8476-9e6ed23e5085> ;
+    uco-action:object <https://example.org/feynman-diagrams/d3/object-3.6-fe4ebe3d-e81b-5c52-85d9-d66c9899aabd> ;
+    uco-action:instrument <https://example.org/feynman-diagrams/d3/region-platform-4d4e932c-166e-50e4-a266-1c6045c2575b>, <https://example.org/feynman-diagrams/d3/cap-moderation-f9a817b4-7a3b-5a7b-adbc-d0465885cad9> ;
+    uco-action:startTime "2026-01-01T00:00:03Z"^^xsd:dateTime ;
+    fd:propagatorKind "control" .
+<https://example.org/feynman-diagrams/d3/object-3.6-fe4ebe3d-e81b-5c52-85d9-d66c9899aabd> a uco-observable:Message .
+<https://example.org/feynman-diagrams/d3/cut-0-8785ddf7-8ac9-59b5-94cc-30e2a4fa855d> a cacontology-synthesis:InterventionLocus ;
+    fd:cutOn <https://example.org/feynman-diagrams/d3/account-8a62044e-befe-57a0-8f03-455e241ae864> ;
+    fd:cutKind "internal" .

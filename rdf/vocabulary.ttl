@@ -1,0 +1,32 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix uco-core: <https://ontology.unifiedcyberontology.org/uco/core/> .
+@prefix uco-action: <https://ontology.unifiedcyberontology.org/uco/action/> .
+@prefix uco-identity: <https://ontology.unifiedcyberontology.org/uco/identity/> .
+@prefix uco-observable: <https://ontology.unifiedcyberontology.org/uco/observable/> .
+@prefix cacontology-platforms: <https://cacontology.projectvic.org/platforms#> .
+@prefix cacontology-infrastructure: <https://cacontology.projectvic.org/infrastructure#> .
+@prefix cacontology-synthesis: <https://cacontology.projectvic.org/synthesis#> .
+@prefix fd: <https://example.org/feynman-diagrams/> .
+
+fd:AccountRecovery a rdfs:Class ; rdfs:subClassOf cacontology-platforms:PlatformAffordance .
+fd:Dashboard a rdfs:Class ; rdfs:subClassOf cacontology-platforms:PlatformAffordance .
+fd:Deposit a rdfs:Class ; rdfs:subClassOf cacontology-platforms:PlatformAffordance .
+fd:Feed a rdfs:Class ; rdfs:subClassOf cacontology-platforms:PlatformAffordance .
+fd:History a rdfs:Class ; rdfs:subClassOf cacontology-platforms:PlatformAffordance .
+fd:Like a rdfs:Class ; rdfs:subClassOf cacontology-platforms:PlatformAffordance .
+fd:Merge a rdfs:Class ; rdfs:subClassOf cacontology-platforms:PlatformAffordance .
+fd:Moderation a rdfs:Class ; rdfs:subClassOf cacontology-platforms:PlatformAffordance .
+fd:Payment a rdfs:Class ; rdfs:subClassOf cacontology-platforms:PlatformAffordance .
+fd:PullRequest a rdfs:Class ; rdfs:subClassOf cacontology-platforms:PlatformAffordance .
+fd:PushNotification a rdfs:Class ; rdfs:subClassOf cacontology-platforms:PlatformAffordance .
+fd:Rating a rdfs:Class ; rdfs:subClassOf cacontology-platforms:PlatformAffordance .
+fd:Report a rdfs:Class ; rdfs:subClassOf cacontology-platforms:PlatformAffordance .
+fd:Review a rdfs:Class ; rdfs:subClassOf cacontology-platforms:PlatformAffordance .
+fd:StatusCheck a rdfs:Class ; rdfs:subClassOf cacontology-platforms:PlatformAffordance .
+fd:WebForm a rdfs:Class ; rdfs:subClassOf cacontology-platforms:PlatformAffordance .
+fd:propagatorKind a rdf:Property ; rdfs:comment "contact, transfer, data, or control" .
+fd:repeats a rdf:Property .
+fd:cutOn a rdf:Property .
+fd:cutKind a rdf:Property .

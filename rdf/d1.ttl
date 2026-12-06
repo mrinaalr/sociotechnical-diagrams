@@ -1,0 +1,55 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix uco-core: <https://ontology.unifiedcyberontology.org/uco/core/> .
+@prefix uco-action: <https://ontology.unifiedcyberontology.org/uco/action/> .
+@prefix uco-identity: <https://ontology.unifiedcyberontology.org/uco/identity/> .
+@prefix uco-observable: <https://ontology.unifiedcyberontology.org/uco/observable/> .
+@prefix cacontology-platforms: <https://cacontology.projectvic.org/platforms#> .
+@prefix cacontology-infrastructure: <https://cacontology.projectvic.org/infrastructure#> .
+@prefix cacontology-synthesis: <https://cacontology.projectvic.org/synthesis#> .
+@prefix fd: <https://example.org/feynman-diagrams/> .
+
+# D1. Times are ordinal: the diagram fixes order, not dates.
+
+<https://example.org/feynman-diagrams/d1/contributor-489b49e7-8505-505d-a660-980d0cdf3ad1> a uco-identity:Person .
+<https://example.org/feynman-diagrams/d1/maintainer-9fe2acde-a910-5057-99e5-a8e7850afbe8> a uco-identity:Person .
+<https://example.org/feynman-diagrams/d1/CI-9522e518-c9da-5007-8b51-763ae81cb8ed> a uco-observable:Application .
+<https://example.org/feynman-diagrams/d1/region-code-host-849d78b0-7591-5777-8afa-e8786b4e6a3f> a uco-observable:ObservableObject ;
+    uco-core:name "code host" .
+<https://example.org/feynman-diagrams/d1/cap-PR-a2868b62-9da3-5e21-9fcc-e8e13a5a01d4> a fd:PullRequest .
+<https://example.org/feynman-diagrams/d1/cap-checks-9496607c-4a7b-56e5-909d-479c760f947d> a fd:StatusCheck .
+<https://example.org/feynman-diagrams/d1/cap-review-43c29176-7ab4-5e6e-ac74-29a3cd4f0546> a fd:Review .
+<https://example.org/feynman-diagrams/d1/cap-merge-72ab48fe-ace5-5c33-ad78-06e7cc126737> a fd:Merge .
+<https://example.org/feynman-diagrams/d1/e1.0-a448ef63-3985-5e7a-8d89-4050a31b663d> a uco-action:Action ;
+    uco-action:performer <https://example.org/feynman-diagrams/d1/contributor-489b49e7-8505-505d-a660-980d0cdf3ad1> ;
+    uco-action:object <https://example.org/feynman-diagrams/d1/object-1.0-e13511d7-d3de-5d42-83d1-0b05733a6549> ;
+    uco-action:instrument <https://example.org/feynman-diagrams/d1/region-code-host-849d78b0-7591-5777-8afa-e8786b4e6a3f>, <https://example.org/feynman-diagrams/d1/cap-PR-a2868b62-9da3-5e21-9fcc-e8e13a5a01d4> ;
+    uco-action:startTime "2026-01-01T00:00:01Z"^^xsd:dateTime ;
+    fd:propagatorKind "transfer" .
+<https://example.org/feynman-diagrams/d1/object-1.0-e13511d7-d3de-5d42-83d1-0b05733a6549> a uco-observable:ObservableObject .
+<https://example.org/feynman-diagrams/d1/e2.3-ce80515f-afbd-5293-aeba-4fb9f00b39e8> a uco-core:Relationship ;
+    uco-core:source <https://example.org/feynman-diagrams/d1/CI-9522e518-c9da-5007-8b51-763ae81cb8ed> ;
+    uco-core:target <https://example.org/feynman-diagrams/d1/maintainer-9fe2acde-a910-5057-99e5-a8e7850afbe8> ;
+    uco-core:isDirectional true ;
+    uco-core:kindOfRelationship "checks" ;
+    fd:propagatorKind "data" .
+<https://example.org/feynman-diagrams/d1/e3.6-ac2d9915-8b84-5c97-bba5-d27810d2903d> a uco-action:Action ;
+    uco-action:performer <https://example.org/feynman-diagrams/d1/maintainer-9fe2acde-a910-5057-99e5-a8e7850afbe8> ;
+    uco-action:object <https://example.org/feynman-diagrams/d1/object-3.6-d5cea58e-cad9-5af3-8469-eda9bdc4d32e> ;
+    uco-action:instrument <https://example.org/feynman-diagrams/d1/region-code-host-849d78b0-7591-5777-8afa-e8786b4e6a3f>, <https://example.org/feynman-diagrams/d1/cap-review-43c29176-7ab4-5e6e-ac74-29a3cd4f0546> ;
+    uco-action:startTime "2026-01-01T00:00:03Z"^^xsd:dateTime ;
+    fd:propagatorKind "contact" .
+<https://example.org/feynman-diagrams/d1/object-3.6-d5cea58e-cad9-5af3-8469-eda9bdc4d32e> a uco-observable:Message .
+<https://example.org/feynman-diagrams/d1/e5.7-55328d7e-3946-5d4e-997f-0a06227d3f17> a uco-action:Action ;
+    uco-action:performer <https://example.org/feynman-diagrams/d1/contributor-489b49e7-8505-505d-a660-980d0cdf3ad1> ;
+    uco-action:object <https://example.org/feynman-diagrams/d1/object-5.7-4b7ed944-875c-5e5b-a6ce-c3df2b11aabf> ;
+    uco-action:instrument <https://example.org/feynman-diagrams/d1/region-code-host-849d78b0-7591-5777-8afa-e8786b4e6a3f>, <https://example.org/feynman-diagrams/d1/cap-merge-72ab48fe-ace5-5c33-ad78-06e7cc126737> ;
+    uco-action:startTime "2026-01-01T00:00:04Z"^^xsd:dateTime ;
+    fd:propagatorKind "transfer" .
+<https://example.org/feynman-diagrams/d1/object-5.7-4b7ed944-875c-5e5b-a6ce-c3df2b11aabf> a uco-observable:ObservableObject .
+<https://example.org/feynman-diagrams/d1/loop-0-323c1c56-f17f-5918-a238-3c15eef11a52> a uco-action:ActionPattern ;
+    uco-action:performer <https://example.org/feynman-diagrams/d1/maintainer-9fe2acde-a910-5057-99e5-a8e7850afbe8> ;
+    uco-action:object <https://example.org/feynman-diagrams/d1/e3.6-ac2d9915-8b84-5c97-bba5-d27810d2903d> ;
+    uco-action:startTime "2026-01-01T00:00:03Z"^^xsd:dateTime ;
+    fd:repeats <https://example.org/feynman-diagrams/d1/e3.6-ac2d9915-8b84-5c97-bba5-d27810d2903d> .

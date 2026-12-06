@@ -1,0 +1,72 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix uco-core: <https://ontology.unifiedcyberontology.org/uco/core/> .
+@prefix uco-action: <https://ontology.unifiedcyberontology.org/uco/action/> .
+@prefix uco-identity: <https://ontology.unifiedcyberontology.org/uco/identity/> .
+@prefix uco-observable: <https://ontology.unifiedcyberontology.org/uco/observable/> .
+@prefix cacontology-platforms: <https://cacontology.projectvic.org/platforms#> .
+@prefix cacontology-infrastructure: <https://cacontology.projectvic.org/infrastructure#> .
+@prefix cacontology-synthesis: <https://cacontology.projectvic.org/synthesis#> .
+@prefix fd: <https://example.org/feynman-diagrams/> .
+
+# D5. Times are ordinal: the diagram fixes order, not dates.
+
+<https://example.org/feynman-diagrams/d5/actor-168f112c-fd71-5957-b4d2-d39a5ae04d8e> a uco-identity:Person .
+<https://example.org/feynman-diagrams/d5/target-e3bebb66-2941-58f7-b906-0601811135d7> a uco-identity:Person .
+<https://example.org/feynman-diagrams/d5/region-social-8090a457-467a-5636-919c-a95288944bb1> a cacontology-platforms:SocialMediaPlatform ;
+    uco-core:name "social" .
+<https://example.org/feynman-diagrams/d5/region-messaging-7f986c8b-a491-57ac-ae04-d496ac145e94> a uco-observable:ObservableObject ;
+    uco-core:name "messaging" .
+<https://example.org/feynman-diagrams/d5/cap-message-4ffc6be5-f43d-571a-9d74-618410ea4539> a cacontology-platforms:UnmonitoredCommunication .
+<https://example.org/feynman-diagrams/d5/cap-image-9615d0a7-482f-5627-81d9-d2c567e5c4bc> a cacontology-platforms:DistributionInfrastructure .
+<https://example.org/feynman-diagrams/d5/cap-payment-be13f8eb-dd20-5f3b-a372-18f36fa4e547> a fd:Payment .
+<https://example.org/feynman-diagrams/d5/migration-0-bff0f3f8-7ece-5fa7-84ad-d74d09be0817> a cacontology-platforms:ChannelMigrationEvent ;
+    rdfs:label "migration from social to messaging" ;
+    cacontology-platforms:fromPlatform <https://example.org/feynman-diagrams/d5/region-social-8090a457-467a-5636-919c-a95288944bb1> ;
+    cacontology-platforms:toPlatform <https://example.org/feynman-diagrams/d5/region-messaging-7f986c8b-a491-57ac-ae04-d496ac145e94> .
+<https://example.org/feynman-diagrams/d5/e1.3-66e3ca47-215a-5f23-b40c-3e4b8faa5ce0> a uco-action:Action ;
+    uco-action:performer <https://example.org/feynman-diagrams/d5/actor-168f112c-fd71-5957-b4d2-d39a5ae04d8e> ;
+    uco-action:object <https://example.org/feynman-diagrams/d5/object-1.3-acf4e33d-babf-57b8-9668-19fb72aff538> ;
+    uco-action:instrument <https://example.org/feynman-diagrams/d5/region-social-8090a457-467a-5636-919c-a95288944bb1>, <https://example.org/feynman-diagrams/d5/cap-message-4ffc6be5-f43d-571a-9d74-618410ea4539> ;
+    uco-action:startTime "2026-01-01T00:00:01Z"^^xsd:dateTime ;
+    fd:propagatorKind "contact" .
+<https://example.org/feynman-diagrams/d5/object-1.3-acf4e33d-babf-57b8-9668-19fb72aff538> a uco-observable:Message .
+<https://example.org/feynman-diagrams/d5/e3.2-6dbb318e-70c1-5359-abe0-c44607dead2f> a uco-action:Action ;
+    uco-action:performer <https://example.org/feynman-diagrams/d5/target-e3bebb66-2941-58f7-b906-0601811135d7> ;
+    uco-action:object <https://example.org/feynman-diagrams/d5/object-3.2-9abdcd2c-f9ea-5653-ac04-512c08e1a4eb> ;
+    uco-action:instrument <https://example.org/feynman-diagrams/d5/region-messaging-7f986c8b-a491-57ac-ae04-d496ac145e94>, <https://example.org/feynman-diagrams/d5/cap-image-9615d0a7-482f-5627-81d9-d2c567e5c4bc> ;
+    uco-action:startTime "2026-01-01T00:00:02Z"^^xsd:dateTime ;
+    fd:propagatorKind "transfer" .
+<https://example.org/feynman-diagrams/d5/object-3.2-9abdcd2c-f9ea-5653-ac04-512c08e1a4eb> a uco-observable:ObservableObject .
+<https://example.org/feynman-diagrams/d5/e4.3-6bbe4870-90b3-58f3-acae-504a48f5a2a2> a uco-action:Action ;
+    uco-action:performer <https://example.org/feynman-diagrams/d5/actor-168f112c-fd71-5957-b4d2-d39a5ae04d8e> ;
+    uco-action:object <https://example.org/feynman-diagrams/d5/object-4.3-87d47667-4526-5937-beb5-623491dff5a4> ;
+    uco-action:instrument <https://example.org/feynman-diagrams/d5/region-messaging-7f986c8b-a491-57ac-ae04-d496ac145e94>, <https://example.org/feynman-diagrams/d5/cap-message-4ffc6be5-f43d-571a-9d74-618410ea4539> ;
+    uco-action:startTime "2026-01-01T00:00:03Z"^^xsd:dateTime ;
+    fd:propagatorKind "control" .
+<https://example.org/feynman-diagrams/d5/object-4.3-87d47667-4526-5937-beb5-623491dff5a4> a uco-observable:Message .
+<https://example.org/feynman-diagrams/d5/payment-service-d9a99a46-b031-54b4-9a57-f76fab290579> a cacontology-infrastructure:PaymentProcessing .
+<https://example.org/feynman-diagrams/d5/e5.8-f67d5fe1-235b-5d2e-ae53-dae750890cf1> a uco-action:Action ;
+    uco-action:performer <https://example.org/feynman-diagrams/d5/target-e3bebb66-2941-58f7-b906-0601811135d7> ;
+    uco-action:object <https://example.org/feynman-diagrams/d5/object-5.8-c803822d-9aca-5d10-ae5a-067fd2ee07b9> ;
+    uco-action:instrument <https://example.org/feynman-diagrams/d5/region-messaging-7f986c8b-a491-57ac-ae04-d496ac145e94>, <https://example.org/feynman-diagrams/d5/cap-payment-be13f8eb-dd20-5f3b-a372-18f36fa4e547>, <https://example.org/feynman-diagrams/d5/payment-service-d9a99a46-b031-54b4-9a57-f76fab290579> ;
+    uco-action:startTime "2026-01-01T00:00:04Z"^^xsd:dateTime ;
+    fd:propagatorKind "transfer" .
+<https://example.org/feynman-diagrams/d5/object-5.8-c803822d-9aca-5d10-ae5a-067fd2ee07b9> a uco-observable:ObservableObject .
+<https://example.org/feynman-diagrams/d5/loop-0-12518d2e-ecc9-5395-a967-9e27cf97e33a> a uco-action:ActionPattern ;
+    uco-action:performer <https://example.org/feynman-diagrams/d5/target-e3bebb66-2941-58f7-b906-0601811135d7> ;
+    uco-action:object <https://example.org/feynman-diagrams/d5/e5.8-f67d5fe1-235b-5d2e-ae53-dae750890cf1> ;
+    uco-action:startTime "2026-01-01T00:00:04Z"^^xsd:dateTime ;
+    fd:repeats <https://example.org/feynman-diagrams/d5/e5.8-f67d5fe1-235b-5d2e-ae53-dae750890cf1> .
+<https://example.org/feynman-diagrams/d5/misuse-4.3-f64c74c5-205d-542d-8892-0ec021e22bcd> a cacontology-platforms:AffordanceMisuse ;
+    uco-core:source <https://example.org/feynman-diagrams/d5/cap-message-4ffc6be5-f43d-571a-9d74-618410ea4539> ;
+    uco-core:target <https://example.org/feynman-diagrams/d5/e4.3-6bbe4870-90b3-58f3-acae-504a48f5a2a2> ;
+    uco-core:isDirectional true ;
+    uco-core:kindOfRelationship "affordance misuse" ;
+    cacontology-platforms:affordanceClass <https://example.org/feynman-diagrams/d5/cap-message-4ffc6be5-f43d-571a-9d74-618410ea4539> ;
+    cacontology-platforms:platform <https://example.org/feynman-diagrams/d5/region-messaging-7f986c8b-a491-57ac-ae04-d496ac145e94> ;
+    cacontology-platforms:misuseDescription "message capability carries a control propagator from actor to target" .
+<https://example.org/feynman-diagrams/d5/cut-0-b1064ea7-d8b8-5f5a-8f8c-f3e986bf9a5f> a cacontology-synthesis:InterventionLocus ;
+    fd:cutOn <https://example.org/feynman-diagrams/d5/e3.2-6dbb318e-70c1-5359-abe0-c44607dead2f> ;
+    fd:cutKind "external" .

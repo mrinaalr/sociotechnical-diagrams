@@ -1,0 +1,60 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix uco-core: <https://ontology.unifiedcyberontology.org/uco/core/> .
+@prefix uco-action: <https://ontology.unifiedcyberontology.org/uco/action/> .
+@prefix uco-identity: <https://ontology.unifiedcyberontology.org/uco/identity/> .
+@prefix uco-observable: <https://ontology.unifiedcyberontology.org/uco/observable/> .
+@prefix cacontology-platforms: <https://cacontology.projectvic.org/platforms#> .
+@prefix cacontology-infrastructure: <https://cacontology.projectvic.org/infrastructure#> .
+@prefix cacontology-synthesis: <https://cacontology.projectvic.org/synthesis#> .
+@prefix fd: <https://example.org/feynman-diagrams/> .
+
+# D2. Times are ordinal: the diagram fixes order, not dates.
+
+<https://example.org/feynman-diagrams/d2/seller-0bf3d64e-0070-5685-8670-32ee444f1c29> a uco-identity:Person .
+<https://example.org/feynman-diagrams/d2/buyer-9b743a3e-7054-56b9-b855-20e824ca6faf> a uco-identity:Person .
+<https://example.org/feynman-diagrams/d2/region-marketplace-decd9ef3-ebc6-5618-99dd-6015dba718e5> a uco-observable:ObservableObject ;
+    uco-core:name "marketplace" .
+<https://example.org/feynman-diagrams/d2/region-payments-04853cdb-c541-5bc1-85ff-5d3b9c943d89> a uco-observable:ObservableObject ;
+    uco-core:name "payments" .
+<https://example.org/feynman-diagrams/d2/cap-listing-98d13c84-e9f6-501b-b86c-ae4d1a1bb14c> a cacontology-platforms:ContactDiscovery .
+<https://example.org/feynman-diagrams/d2/cap-message-646639e0-bac5-5284-b525-b1f5e9bf6eb8> a cacontology-platforms:UnmonitoredCommunication .
+<https://example.org/feynman-diagrams/d2/cap-payment-e05fe934-0429-544a-b0c6-1e3917abc1ce> a fd:Payment .
+<https://example.org/feynman-diagrams/d2/cap-rating-6a3e51d0-fe7f-5fe2-ba73-a5324d17da0c> a fd:Rating .
+<https://example.org/feynman-diagrams/d2/migration-0-7221e1e6-4d01-5d16-811b-c632a8d1f700> a cacontology-platforms:ChannelMigrationEvent ;
+    rdfs:label "migration from marketplace to payments" ;
+    cacontology-platforms:fromPlatform <https://example.org/feynman-diagrams/d2/region-marketplace-decd9ef3-ebc6-5618-99dd-6015dba718e5> ;
+    cacontology-platforms:toPlatform <https://example.org/feynman-diagrams/d2/region-payments-04853cdb-c541-5bc1-85ff-5d3b9c943d89> .
+<https://example.org/feynman-diagrams/d2/migration-1-fd3d5213-5a92-5161-82c9-b5514e8b1918> a cacontology-platforms:ChannelMigrationEvent ;
+    rdfs:label "migration from payments to marketplace" ;
+    cacontology-platforms:fromPlatform <https://example.org/feynman-diagrams/d2/region-payments-04853cdb-c541-5bc1-85ff-5d3b9c943d89> ;
+    cacontology-platforms:toPlatform <https://example.org/feynman-diagrams/d2/region-marketplace-decd9ef3-ebc6-5618-99dd-6015dba718e5> .
+<https://example.org/feynman-diagrams/d2/e0.8-5e1516b3-0989-568f-ac2d-07405f6d98a2> a uco-action:Action ;
+    uco-action:performer <https://example.org/feynman-diagrams/d2/seller-0bf3d64e-0070-5685-8670-32ee444f1c29> ;
+    uco-action:object <https://example.org/feynman-diagrams/d2/object-0.8-50c5ba31-6516-5f0f-824c-11ed763573ca> ;
+    uco-action:instrument <https://example.org/feynman-diagrams/d2/region-marketplace-decd9ef3-ebc6-5618-99dd-6015dba718e5>, <https://example.org/feynman-diagrams/d2/cap-listing-98d13c84-e9f6-501b-b86c-ae4d1a1bb14c> ;
+    uco-action:startTime "2026-01-01T00:00:01Z"^^xsd:dateTime ;
+    fd:propagatorKind "contact" .
+<https://example.org/feynman-diagrams/d2/object-0.8-50c5ba31-6516-5f0f-824c-11ed763573ca> a uco-observable:Message .
+<https://example.org/feynman-diagrams/d2/e2.3-a8816627-703a-55c1-8694-af228ffafbba> a uco-action:Action ;
+    uco-action:performer <https://example.org/feynman-diagrams/d2/buyer-9b743a3e-7054-56b9-b855-20e824ca6faf> ;
+    uco-action:object <https://example.org/feynman-diagrams/d2/object-2.3-31b13a30-ab94-56ee-9fa2-5c603d607618> ;
+    uco-action:instrument <https://example.org/feynman-diagrams/d2/region-marketplace-decd9ef3-ebc6-5618-99dd-6015dba718e5>, <https://example.org/feynman-diagrams/d2/cap-message-646639e0-bac5-5284-b525-b1f5e9bf6eb8> ;
+    uco-action:startTime "2026-01-01T00:00:02Z"^^xsd:dateTime ;
+    fd:propagatorKind "contact" .
+<https://example.org/feynman-diagrams/d2/object-2.3-31b13a30-ab94-56ee-9fa2-5c603d607618> a uco-observable:Message .
+<https://example.org/feynman-diagrams/d2/payment-service-f746f8f5-a96d-5aef-ad05-4f3f4fb6c1b3> a cacontology-infrastructure:PaymentProcessing .
+<https://example.org/feynman-diagrams/d2/e4.1-1606a0a7-41a1-55e0-a929-99707a0bb4d5> a uco-action:Action ;
+    uco-action:performer <https://example.org/feynman-diagrams/d2/buyer-9b743a3e-7054-56b9-b855-20e824ca6faf> ;
+    uco-action:object <https://example.org/feynman-diagrams/d2/object-4.1-c30bce5f-d537-5f19-a71d-d4a810de5883> ;
+    uco-action:instrument <https://example.org/feynman-diagrams/d2/region-payments-04853cdb-c541-5bc1-85ff-5d3b9c943d89>, <https://example.org/feynman-diagrams/d2/cap-payment-e05fe934-0429-544a-b0c6-1e3917abc1ce>, <https://example.org/feynman-diagrams/d2/payment-service-f746f8f5-a96d-5aef-ad05-4f3f4fb6c1b3> ;
+    uco-action:startTime "2026-01-01T00:00:03Z"^^xsd:dateTime ;
+    fd:propagatorKind "transfer" .
+<https://example.org/feynman-diagrams/d2/object-4.1-c30bce5f-d537-5f19-a71d-d4a810de5883> a uco-observable:ObservableObject .
+<https://example.org/feynman-diagrams/d2/e6.1-3edbf526-6ef7-58f1-a46f-83742c1a34ad> a uco-core:Relationship ;
+    uco-core:source <https://example.org/feynman-diagrams/d2/buyer-9b743a3e-7054-56b9-b855-20e824ca6faf> ;
+    uco-core:target <https://example.org/feynman-diagrams/d2/seller-0bf3d64e-0070-5685-8670-32ee444f1c29> ;
+    uco-core:isDirectional true ;
+    uco-core:kindOfRelationship "rating" ;
+    fd:propagatorKind "data" .
