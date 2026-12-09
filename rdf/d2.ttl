@@ -8,53 +8,64 @@
 @prefix cacontology-platforms: <https://cacontology.projectvic.org/platforms#> .
 @prefix cacontology-infrastructure: <https://cacontology.projectvic.org/infrastructure#> .
 @prefix cacontology-synthesis: <https://cacontology.projectvic.org/synthesis#> .
-@prefix fd: <https://example.org/feynman-diagrams/> .
+@prefix fd: <https://github.com/mrinaalr/sociotechnical-diagrams/vocabulary#> .
 
 # D2. Times are ordinal: the diagram fixes order, not dates.
 
-<https://example.org/feynman-diagrams/d2/seller-0bf3d64e-0070-5685-8670-32ee444f1c29> a uco-identity:Person .
-<https://example.org/feynman-diagrams/d2/buyer-9b743a3e-7054-56b9-b855-20e824ca6faf> a uco-identity:Person .
-<https://example.org/feynman-diagrams/d2/region-marketplace-decd9ef3-ebc6-5618-99dd-6015dba718e5> a uco-observable:ObservableObject ;
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d2/seller-6b6eed48-c58b-58f8-b77d-e429a6fc2666> a uco-identity:Person .
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d2/buyer-9a4760ba-f9aa-51d2-b919-da7b5c237aeb> a uco-identity:Person .
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d2/region-marketplace-5b7b6887-d36d-5fb0-9f73-5710943a3b5f> a uco-observable:ObservableObject ;
     uco-core:name "marketplace" .
-<https://example.org/feynman-diagrams/d2/region-payments-04853cdb-c541-5bc1-85ff-5d3b9c943d89> a uco-observable:ObservableObject ;
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d2/region-payments-dd0713b7-6629-5fc9-8036-6a7847676bc2> a uco-observable:ObservableObject ;
     uco-core:name "payments" .
-<https://example.org/feynman-diagrams/d2/cap-listing-98d13c84-e9f6-501b-b86c-ae4d1a1bb14c> a cacontology-platforms:ContactDiscovery .
-<https://example.org/feynman-diagrams/d2/cap-message-646639e0-bac5-5284-b525-b1f5e9bf6eb8> a cacontology-platforms:UnmonitoredCommunication .
-<https://example.org/feynman-diagrams/d2/cap-payment-e05fe934-0429-544a-b0c6-1e3917abc1ce> a fd:Payment .
-<https://example.org/feynman-diagrams/d2/cap-rating-6a3e51d0-fe7f-5fe2-ba73-a5324d17da0c> a fd:Rating .
-<https://example.org/feynman-diagrams/d2/migration-0-7221e1e6-4d01-5d16-811b-c632a8d1f700> a cacontology-platforms:ChannelMigrationEvent ;
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d2/cap-listing-4e9ab845-9f4c-5e47-843f-2f1184988b07> a cacontology-platforms:ContactDiscovery .
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d2/cap-message-f26bd05a-67f1-56ff-aa93-70357fc24c43> a cacontology-platforms:UnmonitoredCommunication .
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d2/cap-payment-008de253-4bee-58fe-a074-e178e941f124> a fd:Payment .
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d2/cap-rating-793d57f9-70bf-5fce-aa04-54472faacef8> a fd:Rating .
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d2/migration-seller-0-91ca3158-8e4a-5529-901b-624640829407> a cacontology-platforms:ChannelMigrationEvent ;
     rdfs:label "migration from marketplace to payments" ;
-    cacontology-platforms:fromPlatform <https://example.org/feynman-diagrams/d2/region-marketplace-decd9ef3-ebc6-5618-99dd-6015dba718e5> ;
-    cacontology-platforms:toPlatform <https://example.org/feynman-diagrams/d2/region-payments-04853cdb-c541-5bc1-85ff-5d3b9c943d89> .
-<https://example.org/feynman-diagrams/d2/migration-1-fd3d5213-5a92-5161-82c9-b5514e8b1918> a cacontology-platforms:ChannelMigrationEvent ;
+    cacontology-platforms:fromPlatform <https://github.com/mrinaalr/sociotechnical-diagrams/data/d2/region-marketplace-5b7b6887-d36d-5fb0-9f73-5710943a3b5f> ;
+    cacontology-platforms:toPlatform <https://github.com/mrinaalr/sociotechnical-diagrams/data/d2/region-payments-dd0713b7-6629-5fc9-8036-6a7847676bc2> .
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d2/migration-seller-1-1d85a247-b940-57f1-a759-5db4e4e7d907> a cacontology-platforms:ChannelMigrationEvent ;
     rdfs:label "migration from payments to marketplace" ;
-    cacontology-platforms:fromPlatform <https://example.org/feynman-diagrams/d2/region-payments-04853cdb-c541-5bc1-85ff-5d3b9c943d89> ;
-    cacontology-platforms:toPlatform <https://example.org/feynman-diagrams/d2/region-marketplace-decd9ef3-ebc6-5618-99dd-6015dba718e5> .
-<https://example.org/feynman-diagrams/d2/e0.8-5e1516b3-0989-568f-ac2d-07405f6d98a2> a uco-action:Action ;
-    uco-action:performer <https://example.org/feynman-diagrams/d2/seller-0bf3d64e-0070-5685-8670-32ee444f1c29> ;
-    uco-action:object <https://example.org/feynman-diagrams/d2/object-0.8-50c5ba31-6516-5f0f-824c-11ed763573ca> ;
-    uco-action:instrument <https://example.org/feynman-diagrams/d2/region-marketplace-decd9ef3-ebc6-5618-99dd-6015dba718e5>, <https://example.org/feynman-diagrams/d2/cap-listing-98d13c84-e9f6-501b-b86c-ae4d1a1bb14c> ;
+    cacontology-platforms:fromPlatform <https://github.com/mrinaalr/sociotechnical-diagrams/data/d2/region-payments-dd0713b7-6629-5fc9-8036-6a7847676bc2> ;
+    cacontology-platforms:toPlatform <https://github.com/mrinaalr/sociotechnical-diagrams/data/d2/region-marketplace-5b7b6887-d36d-5fb0-9f73-5710943a3b5f> .
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d2/migration-buyer-0-928e190d-f5bf-561e-9dc1-3bf859628c3a> a cacontology-platforms:ChannelMigrationEvent ;
+    rdfs:label "migration from marketplace to payments" ;
+    cacontology-platforms:fromPlatform <https://github.com/mrinaalr/sociotechnical-diagrams/data/d2/region-marketplace-5b7b6887-d36d-5fb0-9f73-5710943a3b5f> ;
+    cacontology-platforms:toPlatform <https://github.com/mrinaalr/sociotechnical-diagrams/data/d2/region-payments-dd0713b7-6629-5fc9-8036-6a7847676bc2> .
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d2/migration-buyer-1-25852dd5-0c2b-530e-977b-48cf2c923c4e> a cacontology-platforms:ChannelMigrationEvent ;
+    rdfs:label "migration from payments to marketplace" ;
+    cacontology-platforms:fromPlatform <https://github.com/mrinaalr/sociotechnical-diagrams/data/d2/region-payments-dd0713b7-6629-5fc9-8036-6a7847676bc2> ;
+    cacontology-platforms:toPlatform <https://github.com/mrinaalr/sociotechnical-diagrams/data/d2/region-marketplace-5b7b6887-d36d-5fb0-9f73-5710943a3b5f> .
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d2/e0.8-a76c14cc-5498-5600-ae4a-202faf945557> a uco-action:Action ;
+    uco-action:performer <https://github.com/mrinaalr/sociotechnical-diagrams/data/d2/seller-6b6eed48-c58b-58f8-b77d-e429a6fc2666> ;
+    uco-action:participant <https://github.com/mrinaalr/sociotechnical-diagrams/data/d2/buyer-9a4760ba-f9aa-51d2-b919-da7b5c237aeb> ;
+    uco-action:object <https://github.com/mrinaalr/sociotechnical-diagrams/data/d2/object-0.8-5b89fec1-3b3a-5fb9-91ff-f64a518bfce7> ;
+    uco-action:instrument <https://github.com/mrinaalr/sociotechnical-diagrams/data/d2/region-marketplace-5b7b6887-d36d-5fb0-9f73-5710943a3b5f>, <https://github.com/mrinaalr/sociotechnical-diagrams/data/d2/cap-listing-4e9ab845-9f4c-5e47-843f-2f1184988b07> ;
     uco-action:startTime "2026-01-01T00:00:01Z"^^xsd:dateTime ;
     fd:propagatorKind "contact" .
-<https://example.org/feynman-diagrams/d2/object-0.8-50c5ba31-6516-5f0f-824c-11ed763573ca> a uco-observable:Message .
-<https://example.org/feynman-diagrams/d2/e2.3-a8816627-703a-55c1-8694-af228ffafbba> a uco-action:Action ;
-    uco-action:performer <https://example.org/feynman-diagrams/d2/buyer-9b743a3e-7054-56b9-b855-20e824ca6faf> ;
-    uco-action:object <https://example.org/feynman-diagrams/d2/object-2.3-31b13a30-ab94-56ee-9fa2-5c603d607618> ;
-    uco-action:instrument <https://example.org/feynman-diagrams/d2/region-marketplace-decd9ef3-ebc6-5618-99dd-6015dba718e5>, <https://example.org/feynman-diagrams/d2/cap-message-646639e0-bac5-5284-b525-b1f5e9bf6eb8> ;
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d2/object-0.8-5b89fec1-3b3a-5fb9-91ff-f64a518bfce7> a uco-observable:Message .
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d2/e2.3-fd392711-ba9c-59ee-84f4-f18004e5ff6f> a uco-action:Action ;
+    uco-action:performer <https://github.com/mrinaalr/sociotechnical-diagrams/data/d2/buyer-9a4760ba-f9aa-51d2-b919-da7b5c237aeb> ;
+    uco-action:participant <https://github.com/mrinaalr/sociotechnical-diagrams/data/d2/seller-6b6eed48-c58b-58f8-b77d-e429a6fc2666> ;
+    uco-action:object <https://github.com/mrinaalr/sociotechnical-diagrams/data/d2/object-2.3-50eeb4d6-3374-5b5f-8ee3-53fe3a0c2674> ;
+    uco-action:instrument <https://github.com/mrinaalr/sociotechnical-diagrams/data/d2/region-marketplace-5b7b6887-d36d-5fb0-9f73-5710943a3b5f>, <https://github.com/mrinaalr/sociotechnical-diagrams/data/d2/cap-message-f26bd05a-67f1-56ff-aa93-70357fc24c43> ;
     uco-action:startTime "2026-01-01T00:00:02Z"^^xsd:dateTime ;
     fd:propagatorKind "contact" .
-<https://example.org/feynman-diagrams/d2/object-2.3-31b13a30-ab94-56ee-9fa2-5c603d607618> a uco-observable:Message .
-<https://example.org/feynman-diagrams/d2/payment-service-f746f8f5-a96d-5aef-ad05-4f3f4fb6c1b3> a cacontology-infrastructure:PaymentProcessing .
-<https://example.org/feynman-diagrams/d2/e4.1-1606a0a7-41a1-55e0-a929-99707a0bb4d5> a uco-action:Action ;
-    uco-action:performer <https://example.org/feynman-diagrams/d2/buyer-9b743a3e-7054-56b9-b855-20e824ca6faf> ;
-    uco-action:object <https://example.org/feynman-diagrams/d2/object-4.1-c30bce5f-d537-5f19-a71d-d4a810de5883> ;
-    uco-action:instrument <https://example.org/feynman-diagrams/d2/region-payments-04853cdb-c541-5bc1-85ff-5d3b9c943d89>, <https://example.org/feynman-diagrams/d2/cap-payment-e05fe934-0429-544a-b0c6-1e3917abc1ce>, <https://example.org/feynman-diagrams/d2/payment-service-f746f8f5-a96d-5aef-ad05-4f3f4fb6c1b3> ;
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d2/object-2.3-50eeb4d6-3374-5b5f-8ee3-53fe3a0c2674> a uco-observable:Message .
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d2/payment-service-702e1bc1-b16a-5424-b145-e225a3db1577> a cacontology-infrastructure:PaymentProcessing .
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d2/e4.1-29eb6df5-4f9b-54cd-8a80-e1a47c8f2766> a uco-action:Action ;
+    uco-action:performer <https://github.com/mrinaalr/sociotechnical-diagrams/data/d2/buyer-9a4760ba-f9aa-51d2-b919-da7b5c237aeb> ;
+    uco-action:participant <https://github.com/mrinaalr/sociotechnical-diagrams/data/d2/seller-6b6eed48-c58b-58f8-b77d-e429a6fc2666> ;
+    uco-action:object <https://github.com/mrinaalr/sociotechnical-diagrams/data/d2/object-4.1-96d1a6bc-d90b-5be8-b4f9-dad4c7823f0d> ;
+    uco-action:instrument <https://github.com/mrinaalr/sociotechnical-diagrams/data/d2/region-payments-dd0713b7-6629-5fc9-8036-6a7847676bc2>, <https://github.com/mrinaalr/sociotechnical-diagrams/data/d2/cap-payment-008de253-4bee-58fe-a074-e178e941f124>, <https://github.com/mrinaalr/sociotechnical-diagrams/data/d2/payment-service-702e1bc1-b16a-5424-b145-e225a3db1577> ;
     uco-action:startTime "2026-01-01T00:00:03Z"^^xsd:dateTime ;
     fd:propagatorKind "transfer" .
-<https://example.org/feynman-diagrams/d2/object-4.1-c30bce5f-d537-5f19-a71d-d4a810de5883> a uco-observable:ObservableObject .
-<https://example.org/feynman-diagrams/d2/e6.1-3edbf526-6ef7-58f1-a46f-83742c1a34ad> a uco-core:Relationship ;
-    uco-core:source <https://example.org/feynman-diagrams/d2/buyer-9b743a3e-7054-56b9-b855-20e824ca6faf> ;
-    uco-core:target <https://example.org/feynman-diagrams/d2/seller-0bf3d64e-0070-5685-8670-32ee444f1c29> ;
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d2/object-4.1-96d1a6bc-d90b-5be8-b4f9-dad4c7823f0d> a uco-observable:ObservableObject .
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d2/e6.1-5600e871-e1c4-5a5a-9226-27f2b4be3a34> a uco-core:Relationship ;
+    uco-core:source <https://github.com/mrinaalr/sociotechnical-diagrams/data/d2/buyer-9a4760ba-f9aa-51d2-b919-da7b5c237aeb> ;
+    uco-core:target <https://github.com/mrinaalr/sociotechnical-diagrams/data/d2/seller-6b6eed48-c58b-58f8-b77d-e429a6fc2666> ;
     uco-core:isDirectional true ;
     uco-core:kindOfRelationship "rating" ;
     fd:propagatorKind "data" .

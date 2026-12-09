@@ -1,0 +1,81 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix fd: <https://github.com/mrinaalr/sociotechnical-diagrams/vocabulary#> .
+
+# D6 (PROV-O). Times are ordinal: the diagram fixes order, not dates.
+
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/role-source-db403bfa-c0bd-514c-9207-0509de3318a4> a prov:Role ; rdfs:label "source" .
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/role-target-e4531b45-64e3-52bf-91aa-64153db23c44> a prov:Role ; rdfs:label "target" .
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/role-platform-a7f2fa5d-4ac0-5c62-8be7-65d866456b86> a prov:Role ; rdfs:label "platform" .
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/actor-7fb0e539-ab74-594a-af95-24f61616e31c> a prov:Person .
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/target-f3af36b2-e1d4-58e2-8ebf-3c56e1e5d90e> a prov:Person .
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/app-4c9519fa-5c48-5178-b3fa-066c0370a24c> a prov:SoftwareAgent .
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/region-dating-479760fd-3d8a-52e9-911d-b5353840b5ba> a prov:SoftwareAgent ;
+    rdfs:label "dating" .
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/region-messaging-e5a31c3b-b630-563f-b938-bc8dd273503b> a prov:SoftwareAgent ;
+    rdfs:label "messaging" .
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/region-fake-exchange-f3aaa2fb-6e92-50a8-9a0b-843dcd2f8129> a prov:SoftwareAgent ;
+    rdfs:label "fake exchange" .
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/cap-match-11aee3cc-31dd-536a-9a5c-db14db41d79f> a prov:Entity ;
+    rdfs:label "match" .
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/cap-message-cd351794-ae0e-55df-bf95-cadad9fe2098> a prov:Entity ;
+    rdfs:label "message" .
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/cap-dashboard-1b41bbb7-05dd-598a-aa4f-9ed62f5b79e5> a prov:Entity ;
+    rdfs:label "dashboard" .
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/cap-deposit-e646dd6f-0b10-55cc-917d-d487aa6d6204> a prov:Entity ;
+    rdfs:label "deposit" .
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/e1.1-b8b67aa7-0a95-5d19-8bff-077f02dd0c55> a prov:Activity ;
+    prov:startedAtTime "2026-01-01T00:00:01Z"^^xsd:dateTime ;
+    prov:used <https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/cap-match-11aee3cc-31dd-536a-9a5c-db14db41d79f> ;
+    prov:qualifiedAssociation <https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/assoc-1.1-a-f741fa86-21bf-508f-9772-4ee383018a02>, <https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/assoc-1.1-b-83e80e82-7a53-5d3d-a9bf-4e03406bbf53>, <https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/assoc-1.1-region-82fdc71f-fff9-5010-8353-45ad74443d8d> .
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/assoc-1.1-a-f741fa86-21bf-508f-9772-4ee383018a02> a prov:Association ;
+    prov:agent <https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/actor-7fb0e539-ab74-594a-af95-24f61616e31c> ;
+    prov:hadRole <https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/role-source-db403bfa-c0bd-514c-9207-0509de3318a4> .
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/assoc-1.1-b-83e80e82-7a53-5d3d-a9bf-4e03406bbf53> a prov:Association ;
+    prov:agent <https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/target-f3af36b2-e1d4-58e2-8ebf-3c56e1e5d90e> ;
+    prov:hadRole <https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/role-target-e4531b45-64e3-52bf-91aa-64153db23c44> .
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/assoc-1.1-region-82fdc71f-fff9-5010-8353-45ad74443d8d> a prov:Association ;
+    prov:agent <https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/region-dating-479760fd-3d8a-52e9-911d-b5353840b5ba> ;
+    prov:hadRole <https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/role-platform-a7f2fa5d-4ac0-5c62-8be7-65d866456b86> .
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/e2.7-b28ca4d0-beee-5963-9abb-7b8888abde9e> a prov:Activity ;
+    prov:startedAtTime "2026-01-01T00:00:02Z"^^xsd:dateTime ;
+    prov:used <https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/cap-message-cd351794-ae0e-55df-bf95-cadad9fe2098> ;
+    prov:qualifiedAssociation <https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/assoc-2.7-a-a4b31ed1-5e3c-538d-bede-cfaf4ea3ccf5>, <https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/assoc-2.7-b-e0375773-9cbb-5277-8fba-aefc078dd299>, <https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/assoc-2.7-region-d8eeec0c-bc7a-5c09-8bf0-ab2594feef7d> .
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/assoc-2.7-a-a4b31ed1-5e3c-538d-bede-cfaf4ea3ccf5> a prov:Association ;
+    prov:agent <https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/actor-7fb0e539-ab74-594a-af95-24f61616e31c> ;
+    prov:hadRole <https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/role-source-db403bfa-c0bd-514c-9207-0509de3318a4> .
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/assoc-2.7-b-e0375773-9cbb-5277-8fba-aefc078dd299> a prov:Association ;
+    prov:agent <https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/target-f3af36b2-e1d4-58e2-8ebf-3c56e1e5d90e> ;
+    prov:hadRole <https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/role-target-e4531b45-64e3-52bf-91aa-64153db23c44> .
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/assoc-2.7-region-d8eeec0c-bc7a-5c09-8bf0-ab2594feef7d> a prov:Association ;
+    prov:agent <https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/region-messaging-e5a31c3b-b630-563f-b938-bc8dd273503b> ;
+    prov:hadRole <https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/role-platform-a7f2fa5d-4ac0-5c62-8be7-65d866456b86> .
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/e5.1-1036676c-1175-5243-beb2-978daf47f8dd> a prov:Activity ;
+    prov:startedAtTime "2026-01-01T00:00:03Z"^^xsd:dateTime ;
+    prov:used <https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/cap-dashboard-1b41bbb7-05dd-598a-aa4f-9ed62f5b79e5> ;
+    prov:qualifiedAssociation <https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/assoc-5.1-a-013d8619-6239-5c83-b0cd-37125909f96c>, <https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/assoc-5.1-b-369d3718-265b-5104-9f85-d86a7eb55f33>, <https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/assoc-5.1-region-d2fbdfdb-e7a4-55bd-ac00-44e4750e5a76> .
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/assoc-5.1-a-013d8619-6239-5c83-b0cd-37125909f96c> a prov:Association ;
+    prov:agent <https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/app-4c9519fa-5c48-5178-b3fa-066c0370a24c> ;
+    prov:hadRole <https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/role-source-db403bfa-c0bd-514c-9207-0509de3318a4> .
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/assoc-5.1-b-369d3718-265b-5104-9f85-d86a7eb55f33> a prov:Association ;
+    prov:agent <https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/target-f3af36b2-e1d4-58e2-8ebf-3c56e1e5d90e> ;
+    prov:hadRole <https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/role-target-e4531b45-64e3-52bf-91aa-64153db23c44> .
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/assoc-5.1-region-d2fbdfdb-e7a4-55bd-ac00-44e4750e5a76> a prov:Association ;
+    prov:agent <https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/region-fake-exchange-f3aaa2fb-6e92-50a8-9a0b-843dcd2f8129> ;
+    prov:hadRole <https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/role-platform-a7f2fa5d-4ac0-5c62-8be7-65d866456b86> .
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/e6.2-765249b8-4362-5f87-aff1-ec97203a993b> a prov:Activity ;
+    prov:startedAtTime "2026-01-01T00:00:04Z"^^xsd:dateTime ;
+    prov:used <https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/cap-deposit-e646dd6f-0b10-55cc-917d-d487aa6d6204>, <https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/content-6.2-540440d1-7623-5801-9c2d-63cb4ed1deb1> ;
+    prov:qualifiedAssociation <https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/assoc-6.2-a-70790c49-4c14-5dfb-a496-87d5ff37712f>, <https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/assoc-6.2-b-3a0b0c91-a7e7-5c9e-8bf3-304188a0d9b2>, <https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/assoc-6.2-region-fde1d05e-1321-589c-b1a5-36581d229b2b> .
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/assoc-6.2-a-70790c49-4c14-5dfb-a496-87d5ff37712f> a prov:Association ;
+    prov:agent <https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/target-f3af36b2-e1d4-58e2-8ebf-3c56e1e5d90e> ;
+    prov:hadRole <https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/role-source-db403bfa-c0bd-514c-9207-0509de3318a4> .
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/assoc-6.2-b-3a0b0c91-a7e7-5c9e-8bf3-304188a0d9b2> a prov:Association ;
+    prov:agent <https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/actor-7fb0e539-ab74-594a-af95-24f61616e31c> ;
+    prov:hadRole <https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/role-target-e4531b45-64e3-52bf-91aa-64153db23c44> .
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/assoc-6.2-region-fde1d05e-1321-589c-b1a5-36581d229b2b> a prov:Association ;
+    prov:agent <https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/region-fake-exchange-f3aaa2fb-6e92-50a8-9a0b-843dcd2f8129> ;
+    prov:hadRole <https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/role-platform-a7f2fa5d-4ac0-5c62-8be7-65d866456b86> .
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/content-6.2-540440d1-7623-5801-9c2d-63cb4ed1deb1> a prov:Entity .

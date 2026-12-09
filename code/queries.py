@@ -9,13 +9,13 @@ rdfdir = sys.argv[1]
 ds = Dataset()
 for path in sorted(glob.glob(f"{rdfdir}/d*.ttl")):
     name = path.split("/")[-1][:-4].upper()
-    g = ds.graph(URIRef(f"https://example.org/feynman-diagrams/{name}"))
+    g = ds.graph(URIRef(f"https://github.com/mrinaalr/sociotechnical-diagrams/data/{name}"))
     g.parse(path)
     g.parse(f"{rdfdir}/vocabulary.ttl")
 
 PRE = """PREFIX uco-action: <https://ontology.unifiedcyberontology.org/uco/action/>
 PREFIX uco-core: <https://ontology.unifiedcyberontology.org/uco/core/>
-PREFIX fd: <https://example.org/feynman-diagrams/>
+PREFIX fd: <https://github.com/mrinaalr/sociotechnical-diagrams/vocabulary#>
 PREFIX cacontology-platforms: <https://cacontology.projectvic.org/platforms#>
 """
 QUERIES = {

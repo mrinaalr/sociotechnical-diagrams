@@ -6,4 +6,8 @@ __pycache__/
 *.fdb_latexmk
 *.fls
 *.xdv
+*.synctex.gz
+*.zip
+out/
+missfont.log
 .DS_Store

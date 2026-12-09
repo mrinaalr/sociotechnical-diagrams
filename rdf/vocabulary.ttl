@@ -8,7 +8,7 @@
 @prefix cacontology-platforms: <https://cacontology.projectvic.org/platforms#> .
 @prefix cacontology-infrastructure: <https://cacontology.projectvic.org/infrastructure#> .
 @prefix cacontology-synthesis: <https://cacontology.projectvic.org/synthesis#> .
-@prefix fd: <https://example.org/feynman-diagrams/> .
+@prefix fd: <https://github.com/mrinaalr/sociotechnical-diagrams/vocabulary#> .
 
 fd:AccountRecovery a rdfs:Class ; rdfs:subClassOf cacontology-platforms:PlatformAffordance .
 fd:Dashboard a rdfs:Class ; rdfs:subClassOf cacontology-platforms:PlatformAffordance .

@@ -8,69 +8,80 @@
 @prefix cacontology-platforms: <https://cacontology.projectvic.org/platforms#> .
 @prefix cacontology-infrastructure: <https://cacontology.projectvic.org/infrastructure#> .
 @prefix cacontology-synthesis: <https://cacontology.projectvic.org/synthesis#> .
-@prefix fd: <https://example.org/feynman-diagrams/> .
+@prefix fd: <https://github.com/mrinaalr/sociotechnical-diagrams/vocabulary#> .
 
 # D6. Times are ordinal: the diagram fixes order, not dates.
 
-<https://example.org/feynman-diagrams/d6/actor-ea81ad6b-2283-5ecf-8460-8f1c1e4c0021> a uco-identity:Person .
-<https://example.org/feynman-diagrams/d6/target-223cd670-4aaa-557a-be44-795dc1a3473d> a uco-identity:Person .
-<https://example.org/feynman-diagrams/d6/app-97348fc9-1aac-5dab-a379-04600d43b02c> a uco-observable:Application .
-<https://example.org/feynman-diagrams/d6/region-dating-bc951c75-505e-54e7-b936-143f8dd19b9d> a cacontology-platforms:OnlineDatingPlatform ;
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/actor-7fb0e539-ab74-594a-af95-24f61616e31c> a uco-identity:Person .
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/target-f3af36b2-e1d4-58e2-8ebf-3c56e1e5d90e> a uco-identity:Person .
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/app-4c9519fa-5c48-5178-b3fa-066c0370a24c> a uco-observable:Application .
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/region-dating-479760fd-3d8a-52e9-911d-b5353840b5ba> a cacontology-platforms:OnlineDatingPlatform ;
     uco-core:name "dating" .
-<https://example.org/feynman-diagrams/d6/region-messaging-f462a023-6592-5152-93f7-bcd0b93700e3> a uco-observable:ObservableObject ;
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/region-messaging-e5a31c3b-b630-563f-b938-bc8dd273503b> a uco-observable:ObservableObject ;
     uco-core:name "messaging" .
-<https://example.org/feynman-diagrams/d6/region-fake-exchange-84f99e93-8c12-52c7-a935-12593e748d28> a uco-observable:ObservableObject ;
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/region-fake-exchange-f3aaa2fb-6e92-50a8-9a0b-843dcd2f8129> a uco-observable:ObservableObject ;
     uco-core:name "fake exchange" .
-<https://example.org/feynman-diagrams/d6/cap-match-b1b4819c-9637-5e84-8b67-200448337875> a cacontology-platforms:ContactDiscovery .
-<https://example.org/feynman-diagrams/d6/cap-message-b927b676-08d5-5ca0-b2f0-725d0901f596> a cacontology-platforms:UnmonitoredCommunication .
-<https://example.org/feynman-diagrams/d6/cap-dashboard-8fb28c2c-7b59-5706-8d30-18b3f190deb7> a fd:Dashboard .
-<https://example.org/feynman-diagrams/d6/cap-deposit-23d3aea5-d69a-5b5e-85b5-96822e5549e4> a fd:Deposit .
-<https://example.org/feynman-diagrams/d6/migration-0-53dde271-15f5-51f2-8604-8cfec321a7ae> a cacontology-platforms:ChannelMigrationEvent ;
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/cap-match-11aee3cc-31dd-536a-9a5c-db14db41d79f> a cacontology-platforms:ContactDiscovery .
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/cap-message-cd351794-ae0e-55df-bf95-cadad9fe2098> a cacontology-platforms:UnmonitoredCommunication .
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/cap-dashboard-1b41bbb7-05dd-598a-aa4f-9ed62f5b79e5> a fd:Dashboard .
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/cap-deposit-e646dd6f-0b10-55cc-917d-d487aa6d6204> a fd:Deposit .
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/migration-actor-0-2a2300a5-bb71-593d-bcde-4152ead3fc3e> a cacontology-platforms:ChannelMigrationEvent ;
     rdfs:label "migration from dating to messaging" ;
-    cacontology-platforms:fromPlatform <https://example.org/feynman-diagrams/d6/region-dating-bc951c75-505e-54e7-b936-143f8dd19b9d> ;
-    cacontology-platforms:toPlatform <https://example.org/feynman-diagrams/d6/region-messaging-f462a023-6592-5152-93f7-bcd0b93700e3> .
-<https://example.org/feynman-diagrams/d6/migration-1-64ea6a5e-b4a1-5877-bdc5-17e5ce1773b9> a cacontology-platforms:ChannelMigrationEvent ;
+    cacontology-platforms:fromPlatform <https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/region-dating-479760fd-3d8a-52e9-911d-b5353840b5ba> ;
+    cacontology-platforms:toPlatform <https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/region-messaging-e5a31c3b-b630-563f-b938-bc8dd273503b> .
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/migration-actor-1-2488ddb9-fc95-570f-9ffe-f68a5b066f6d> a cacontology-platforms:ChannelMigrationEvent ;
     rdfs:label "migration from messaging to fake exchange" ;
-    cacontology-platforms:fromPlatform <https://example.org/feynman-diagrams/d6/region-messaging-f462a023-6592-5152-93f7-bcd0b93700e3> ;
-    cacontology-platforms:toPlatform <https://example.org/feynman-diagrams/d6/region-fake-exchange-84f99e93-8c12-52c7-a935-12593e748d28> .
-<https://example.org/feynman-diagrams/d6/e1.1-8fa1bf34-4094-5aeb-825d-b2327e7d4c41> a uco-action:Action ;
-    uco-action:performer <https://example.org/feynman-diagrams/d6/actor-ea81ad6b-2283-5ecf-8460-8f1c1e4c0021> ;
-    uco-action:object <https://example.org/feynman-diagrams/d6/object-1.1-dee25906-f914-5ca2-8a21-91699c7498e0> ;
-    uco-action:instrument <https://example.org/feynman-diagrams/d6/region-dating-bc951c75-505e-54e7-b936-143f8dd19b9d>, <https://example.org/feynman-diagrams/d6/cap-match-b1b4819c-9637-5e84-8b67-200448337875> ;
+    cacontology-platforms:fromPlatform <https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/region-messaging-e5a31c3b-b630-563f-b938-bc8dd273503b> ;
+    cacontology-platforms:toPlatform <https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/region-fake-exchange-f3aaa2fb-6e92-50a8-9a0b-843dcd2f8129> .
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/migration-target-0-3ff09bc8-5740-5fa3-b31c-fa9ccfc3469c> a cacontology-platforms:ChannelMigrationEvent ;
+    rdfs:label "migration from dating to messaging" ;
+    cacontology-platforms:fromPlatform <https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/region-dating-479760fd-3d8a-52e9-911d-b5353840b5ba> ;
+    cacontology-platforms:toPlatform <https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/region-messaging-e5a31c3b-b630-563f-b938-bc8dd273503b> .
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/migration-target-1-eff207a9-6c89-5de5-8fe9-b2e5f1612fda> a cacontology-platforms:ChannelMigrationEvent ;
+    rdfs:label "migration from messaging to fake exchange" ;
+    cacontology-platforms:fromPlatform <https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/region-messaging-e5a31c3b-b630-563f-b938-bc8dd273503b> ;
+    cacontology-platforms:toPlatform <https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/region-fake-exchange-f3aaa2fb-6e92-50a8-9a0b-843dcd2f8129> .
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/e1.1-b8b67aa7-0a95-5d19-8bff-077f02dd0c55> a uco-action:Action ;
+    uco-action:performer <https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/actor-7fb0e539-ab74-594a-af95-24f61616e31c> ;
+    uco-action:participant <https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/target-f3af36b2-e1d4-58e2-8ebf-3c56e1e5d90e> ;
+    uco-action:object <https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/object-1.1-f4f403f0-eda8-5702-9508-ce1298c6fc37> ;
+    uco-action:instrument <https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/region-dating-479760fd-3d8a-52e9-911d-b5353840b5ba>, <https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/cap-match-11aee3cc-31dd-536a-9a5c-db14db41d79f> ;
     uco-action:startTime "2026-01-01T00:00:01Z"^^xsd:dateTime ;
     fd:propagatorKind "contact" .
-<https://example.org/feynman-diagrams/d6/object-1.1-dee25906-f914-5ca2-8a21-91699c7498e0> a uco-observable:Message .
-<https://example.org/feynman-diagrams/d6/e2.7-9f283f40-a6dc-5a32-8125-a79b5d33d561> a uco-action:Action ;
-    uco-action:performer <https://example.org/feynman-diagrams/d6/actor-ea81ad6b-2283-5ecf-8460-8f1c1e4c0021> ;
-    uco-action:object <https://example.org/feynman-diagrams/d6/object-2.7-f6991ce3-cba9-5c4a-b410-52bd5cdecf1e> ;
-    uco-action:instrument <https://example.org/feynman-diagrams/d6/region-messaging-f462a023-6592-5152-93f7-bcd0b93700e3>, <https://example.org/feynman-diagrams/d6/cap-message-b927b676-08d5-5ca0-b2f0-725d0901f596> ;
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/object-1.1-f4f403f0-eda8-5702-9508-ce1298c6fc37> a uco-observable:Message .
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/e2.7-b28ca4d0-beee-5963-9abb-7b8888abde9e> a uco-action:Action ;
+    uco-action:performer <https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/actor-7fb0e539-ab74-594a-af95-24f61616e31c> ;
+    uco-action:participant <https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/target-f3af36b2-e1d4-58e2-8ebf-3c56e1e5d90e> ;
+    uco-action:object <https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/object-2.7-f53e73f3-1e2a-5d81-bac9-9299cf11518a> ;
+    uco-action:instrument <https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/region-messaging-e5a31c3b-b630-563f-b938-bc8dd273503b>, <https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/cap-message-cd351794-ae0e-55df-bf95-cadad9fe2098> ;
     uco-action:startTime "2026-01-01T00:00:02Z"^^xsd:dateTime ;
     fd:propagatorKind "contact" .
-<https://example.org/feynman-diagrams/d6/object-2.7-f6991ce3-cba9-5c4a-b410-52bd5cdecf1e> a uco-observable:Message .
-<https://example.org/feynman-diagrams/d6/e5.1-3d57f191-2d0d-5944-b737-bdd8406a8af4> a uco-core:Relationship ;
-    uco-core:source <https://example.org/feynman-diagrams/d6/app-97348fc9-1aac-5dab-a379-04600d43b02c> ;
-    uco-core:target <https://example.org/feynman-diagrams/d6/target-223cd670-4aaa-557a-be44-795dc1a3473d> ;
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/object-2.7-f53e73f3-1e2a-5d81-bac9-9299cf11518a> a uco-observable:Message .
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/e5.1-1036676c-1175-5243-beb2-978daf47f8dd> a uco-core:Relationship ;
+    uco-core:source <https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/app-4c9519fa-5c48-5178-b3fa-066c0370a24c> ;
+    uco-core:target <https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/target-f3af36b2-e1d4-58e2-8ebf-3c56e1e5d90e> ;
     uco-core:isDirectional true ;
     uco-core:kindOfRelationship "dashboard" ;
     fd:propagatorKind "data" .
-<https://example.org/feynman-diagrams/d6/payment-service-259ed168-81a4-5965-9af7-9abfc2374138> a cacontology-infrastructure:PaymentProcessing .
-<https://example.org/feynman-diagrams/d6/e6.2-20afa304-7fd6-5f94-9152-929d5fe999ba> a uco-action:Action ;
-    uco-action:performer <https://example.org/feynman-diagrams/d6/target-223cd670-4aaa-557a-be44-795dc1a3473d> ;
-    uco-action:object <https://example.org/feynman-diagrams/d6/object-6.2-2ddf7aa8-eece-52dc-b9f6-49639891856d> ;
-    uco-action:instrument <https://example.org/feynman-diagrams/d6/region-fake-exchange-84f99e93-8c12-52c7-a935-12593e748d28>, <https://example.org/feynman-diagrams/d6/cap-deposit-23d3aea5-d69a-5b5e-85b5-96822e5549e4>, <https://example.org/feynman-diagrams/d6/payment-service-259ed168-81a4-5965-9af7-9abfc2374138> ;
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/payment-service-d43d7cd0-72c1-59b3-84a6-94ee8ab31f58> a cacontology-infrastructure:PaymentProcessing .
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/e6.2-765249b8-4362-5f87-aff1-ec97203a993b> a uco-action:Action ;
+    uco-action:performer <https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/target-f3af36b2-e1d4-58e2-8ebf-3c56e1e5d90e> ;
+    uco-action:participant <https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/actor-7fb0e539-ab74-594a-af95-24f61616e31c> ;
+    uco-action:object <https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/object-6.2-04bbe8bb-6e11-5406-9867-9e94c2f8f7fc> ;
+    uco-action:instrument <https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/region-fake-exchange-f3aaa2fb-6e92-50a8-9a0b-843dcd2f8129>, <https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/cap-deposit-e646dd6f-0b10-55cc-917d-d487aa6d6204>, <https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/payment-service-d43d7cd0-72c1-59b3-84a6-94ee8ab31f58> ;
     uco-action:startTime "2026-01-01T00:00:04Z"^^xsd:dateTime ;
     fd:propagatorKind "transfer" .
-<https://example.org/feynman-diagrams/d6/object-6.2-2ddf7aa8-eece-52dc-b9f6-49639891856d> a uco-observable:ObservableObject .
-<https://example.org/feynman-diagrams/d6/loop-0-3edd5f82-2c5e-5091-8db5-f8b90824f7af> a uco-action:ActionPattern ;
-    uco-action:performer <https://example.org/feynman-diagrams/d6/actor-ea81ad6b-2283-5ecf-8460-8f1c1e4c0021> ;
-    uco-action:object <https://example.org/feynman-diagrams/d6/e2.7-9f283f40-a6dc-5a32-8125-a79b5d33d561> ;
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/object-6.2-04bbe8bb-6e11-5406-9867-9e94c2f8f7fc> a uco-observable:ObservableObject .
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/loop-0-dfdd0499-2c1a-562b-8a8f-bbd34b6c5cd1> a uco-action:ActionPattern ;
+    uco-action:performer <https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/actor-7fb0e539-ab74-594a-af95-24f61616e31c> ;
+    uco-action:object <https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/e2.7-b28ca4d0-beee-5963-9abb-7b8888abde9e> ;
     uco-action:startTime "2026-01-01T00:00:02Z"^^xsd:dateTime ;
-    fd:repeats <https://example.org/feynman-diagrams/d6/e2.7-9f283f40-a6dc-5a32-8125-a79b5d33d561> .
-<https://example.org/feynman-diagrams/d6/misuse-6.2-549a2793-9f9e-5062-8c23-9bbc208d4ccc> a cacontology-platforms:AffordanceMisuse ;
-    uco-core:source <https://example.org/feynman-diagrams/d6/cap-deposit-23d3aea5-d69a-5b5e-85b5-96822e5549e4> ;
-    uco-core:target <https://example.org/feynman-diagrams/d6/e6.2-20afa304-7fd6-5f94-9152-929d5fe999ba> ;
+    fd:repeats <https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/e2.7-b28ca4d0-beee-5963-9abb-7b8888abde9e> .
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/misuse-6.2-f99c80f0-e3f9-522e-a65f-513968a0066b> a cacontology-platforms:AffordanceMisuse ;
+    uco-core:source <https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/cap-deposit-e646dd6f-0b10-55cc-917d-d487aa6d6204> ;
+    uco-core:target <https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/e6.2-765249b8-4362-5f87-aff1-ec97203a993b> ;
     uco-core:isDirectional true ;
     uco-core:kindOfRelationship "affordance misuse" ;
-    cacontology-platforms:affordanceClass <https://example.org/feynman-diagrams/d6/cap-deposit-23d3aea5-d69a-5b5e-85b5-96822e5549e4> ;
-    cacontology-platforms:platform <https://example.org/feynman-diagrams/d6/region-fake-exchange-84f99e93-8c12-52c7-a935-12593e748d28> ;
+    cacontology-platforms:affordanceClass <https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/cap-deposit-e646dd6f-0b10-55cc-917d-d487aa6d6204> ;
+    cacontology-platforms:platform <https://github.com/mrinaalr/sociotechnical-diagrams/data/d6/region-fake-exchange-f3aaa2fb-6e92-50a8-9a0b-843dcd2f8129> ;
     cacontology-platforms:misuseDescription "deposit capability carries a transfer propagator from target to actor" .

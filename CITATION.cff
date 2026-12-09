@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+type: software
+title: "Feynman Diagrams for Sociotechnical Systems"
+authors:
+  - family-names: Ramachandran
+    given-names: Mrinaal
+    orcid: "https://orcid.org/0009-0002-5164-2225"
+doi: 10.5281/zenodo.24975364
+date-released: 2026-12-08
+url: "https://doi.org/10.5281/zenodo.24975364"
+preferred-citation:
+  type: generic
+  authors:
+    - family-names: Ramachandran
+      given-names: Mrinaal
+      orcid: "https://orcid.org/0009-0002-5164-2225"
+  title: "Feynman Diagrams for Sociotechnical Systems"
+  year: 2026
+  publisher:
+    name: Zenodo
+  doi: 10.5281/zenodo.24975364
+  url: "https://doi.org/10.5281/zenodo.24975364"

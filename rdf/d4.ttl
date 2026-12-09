@@ -8,46 +8,48 @@
 @prefix cacontology-platforms: <https://cacontology.projectvic.org/platforms#> .
 @prefix cacontology-infrastructure: <https://cacontology.projectvic.org/infrastructure#> .
 @prefix cacontology-synthesis: <https://cacontology.projectvic.org/synthesis#> .
-@prefix fd: <https://example.org/feynman-diagrams/> .
+@prefix fd: <https://github.com/mrinaalr/sociotechnical-diagrams/vocabulary#> .
 
 # D4. Times are ordinal: the diagram fixes order, not dates.
 
-<https://example.org/feynman-diagrams/d4/recommender-e388c530-1b85-5ef0-a9b1-cbee22d50602> a uco-observable:Application .
-<https://example.org/feynman-diagrams/d4/user-d4fc2433-5cbc-50ca-a648-a254fdba92dc> a uco-identity:Person .
-<https://example.org/feynman-diagrams/d4/region-feed-61e17092-c41c-59c5-8a3c-e69fd0cf0b30> a cacontology-platforms:SocialMediaPlatform ;
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d4/recommender-03003d65-1d3d-5ae7-941c-cd228056bf71> a uco-observable:Application .
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d4/user-7c24c14f-67b7-56d4-a510-18e8260ab799> a uco-identity:Person .
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d4/region-feed-26633cfe-ee0d-59a6-b604-c3fc2ed35738> a cacontology-platforms:SocialMediaPlatform ;
     uco-core:name "feed" .
-<https://example.org/feynman-diagrams/d4/cap-history-44315fa4-6950-5285-bbe4-a0a64f2abc28> a fd:History .
-<https://example.org/feynman-diagrams/d4/cap-feed-fe73f181-b3ba-5450-908c-96fd0cb5f4d6> a fd:Feed .
-<https://example.org/feynman-diagrams/d4/cap-push-98d5d7f8-3433-5788-a221-b21cd9d2a9aa> a fd:PushNotification .
-<https://example.org/feynman-diagrams/d4/cap-like-b7b3cf7d-5724-582c-9553-9d923933b932> a fd:Like .
-<https://example.org/feynman-diagrams/d4/e1.0-24a80c4c-f39c-5a44-ac6e-6503120fd2a7> a uco-core:Relationship ;
-    uco-core:source <https://example.org/feynman-diagrams/d4/user-d4fc2433-5cbc-50ca-a648-a254fdba92dc> ;
-    uco-core:target <https://example.org/feynman-diagrams/d4/recommender-e388c530-1b85-5ef0-a9b1-cbee22d50602> ;
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d4/cap-history-9ee4af63-418e-5288-9551-222670717327> a fd:History .
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d4/cap-feed-2b72b3ab-292e-5054-a768-bf91a578b96c> a fd:Feed .
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d4/cap-push-4a55a87a-9383-5ea7-a62b-5c5f3f07c443> a fd:PushNotification .
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d4/cap-like-b66780f2-96a9-5260-94d5-cec7255bdb02> a fd:Like .
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d4/e1.0-7796954b-6999-57b6-99d1-614a19436f1d> a uco-core:Relationship ;
+    uco-core:source <https://github.com/mrinaalr/sociotechnical-diagrams/data/d4/user-7c24c14f-67b7-56d4-a510-18e8260ab799> ;
+    uco-core:target <https://github.com/mrinaalr/sociotechnical-diagrams/data/d4/recommender-03003d65-1d3d-5ae7-941c-cd228056bf71> ;
     uco-core:isDirectional true ;
     uco-core:kindOfRelationship "history" ;
     fd:propagatorKind "data" .
-<https://example.org/feynman-diagrams/d4/e2.2-838f0d02-ffc3-53f2-95d1-d199ece319cc> a uco-action:Action ;
-    uco-action:performer <https://example.org/feynman-diagrams/d4/recommender-e388c530-1b85-5ef0-a9b1-cbee22d50602> ;
-    uco-action:object <https://example.org/feynman-diagrams/d4/object-2.2-4b786934-eb60-5da5-b7c5-a48e09de56b5> ;
-    uco-action:instrument <https://example.org/feynman-diagrams/d4/region-feed-61e17092-c41c-59c5-8a3c-e69fd0cf0b30>, <https://example.org/feynman-diagrams/d4/cap-feed-fe73f181-b3ba-5450-908c-96fd0cb5f4d6> ;
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d4/e2.2-23d99978-297a-5562-99e3-c1e8335bd880> a uco-action:Action ;
+    uco-action:performer <https://github.com/mrinaalr/sociotechnical-diagrams/data/d4/recommender-03003d65-1d3d-5ae7-941c-cd228056bf71> ;
+    uco-action:participant <https://github.com/mrinaalr/sociotechnical-diagrams/data/d4/user-7c24c14f-67b7-56d4-a510-18e8260ab799> ;
+    uco-action:object <https://github.com/mrinaalr/sociotechnical-diagrams/data/d4/object-2.2-40d83302-d62e-571d-8cf9-958a8da6ac8b> ;
+    uco-action:instrument <https://github.com/mrinaalr/sociotechnical-diagrams/data/d4/region-feed-26633cfe-ee0d-59a6-b604-c3fc2ed35738>, <https://github.com/mrinaalr/sociotechnical-diagrams/data/d4/cap-feed-2b72b3ab-292e-5054-a768-bf91a578b96c> ;
     uco-action:startTime "2026-01-01T00:00:02Z"^^xsd:dateTime ;
     fd:propagatorKind "contact" .
-<https://example.org/feynman-diagrams/d4/object-2.2-4b786934-eb60-5da5-b7c5-a48e09de56b5> a uco-observable:Message .
-<https://example.org/feynman-diagrams/d4/e4.8-990452f8-7d22-5519-883c-e5ec0d656bc4> a uco-action:Action ;
-    uco-action:performer <https://example.org/feynman-diagrams/d4/recommender-e388c530-1b85-5ef0-a9b1-cbee22d50602> ;
-    uco-action:object <https://example.org/feynman-diagrams/d4/object-4.8-4bb37eb5-4f79-5aa9-8398-4001210d1718> ;
-    uco-action:instrument <https://example.org/feynman-diagrams/d4/region-feed-61e17092-c41c-59c5-8a3c-e69fd0cf0b30>, <https://example.org/feynman-diagrams/d4/cap-push-98d5d7f8-3433-5788-a221-b21cd9d2a9aa> ;
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d4/object-2.2-40d83302-d62e-571d-8cf9-958a8da6ac8b> a uco-observable:Message .
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d4/e4.8-9a2ab9f8-3928-5c30-92b7-631ae8206a34> a uco-action:Action ;
+    uco-action:performer <https://github.com/mrinaalr/sociotechnical-diagrams/data/d4/recommender-03003d65-1d3d-5ae7-941c-cd228056bf71> ;
+    uco-action:participant <https://github.com/mrinaalr/sociotechnical-diagrams/data/d4/user-7c24c14f-67b7-56d4-a510-18e8260ab799> ;
+    uco-action:object <https://github.com/mrinaalr/sociotechnical-diagrams/data/d4/object-4.8-c1da58ec-f91e-5cf5-9962-eca6f89e4f3f> ;
+    uco-action:instrument <https://github.com/mrinaalr/sociotechnical-diagrams/data/d4/region-feed-26633cfe-ee0d-59a6-b604-c3fc2ed35738>, <https://github.com/mrinaalr/sociotechnical-diagrams/data/d4/cap-push-4a55a87a-9383-5ea7-a62b-5c5f3f07c443> ;
     uco-action:startTime "2026-01-01T00:00:03Z"^^xsd:dateTime ;
     fd:propagatorKind "contact" .
-<https://example.org/feynman-diagrams/d4/object-4.8-4bb37eb5-4f79-5aa9-8398-4001210d1718> a uco-observable:Message .
-<https://example.org/feynman-diagrams/d4/e6.0-a0e7f737-ee6c-5a07-a122-5ae3675f0cac> a uco-core:Relationship ;
-    uco-core:source <https://example.org/feynman-diagrams/d4/user-d4fc2433-5cbc-50ca-a648-a254fdba92dc> ;
-    uco-core:target <https://example.org/feynman-diagrams/d4/recommender-e388c530-1b85-5ef0-a9b1-cbee22d50602> ;
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d4/object-4.8-c1da58ec-f91e-5cf5-9962-eca6f89e4f3f> a uco-observable:Message .
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d4/e6.0-6005ec27-20e9-5945-8e2e-e459b2380430> a uco-core:Relationship ;
+    uco-core:source <https://github.com/mrinaalr/sociotechnical-diagrams/data/d4/user-7c24c14f-67b7-56d4-a510-18e8260ab799> ;
+    uco-core:target <https://github.com/mrinaalr/sociotechnical-diagrams/data/d4/recommender-03003d65-1d3d-5ae7-941c-cd228056bf71> ;
     uco-core:isDirectional true ;
     uco-core:kindOfRelationship "like" ;
     fd:propagatorKind "data" .
-<https://example.org/feynman-diagrams/d4/loop-0-6564301d-d1e5-56be-8228-e18c23722cfc> a uco-action:ActionPattern ;
-    uco-action:performer <https://example.org/feynman-diagrams/d4/user-d4fc2433-5cbc-50ca-a648-a254fdba92dc> ;
-    uco-action:object <https://example.org/feynman-diagrams/d4/e1.0-24a80c4c-f39c-5a44-ac6e-6503120fd2a7>, <https://example.org/feynman-diagrams/d4/e2.2-838f0d02-ffc3-53f2-95d1-d199ece319cc> ;
+<https://github.com/mrinaalr/sociotechnical-diagrams/data/d4/loop-0-86fd791e-ddd4-546e-a8f3-f4774aadb76c> a uco-action:ActionPattern ;
+    uco-action:performer <https://github.com/mrinaalr/sociotechnical-diagrams/data/d4/user-7c24c14f-67b7-56d4-a510-18e8260ab799> ;
+    uco-action:object <https://github.com/mrinaalr/sociotechnical-diagrams/data/d4/e1.0-7796954b-6999-57b6-99d1-614a19436f1d>, <https://github.com/mrinaalr/sociotechnical-diagrams/data/d4/e2.2-23d99978-297a-5562-99e3-c1e8335bd880> ;
     uco-action:startTime "2026-01-01T00:00:01Z"^^xsd:dateTime ;
-    fd:repeats <https://example.org/feynman-diagrams/d4/e1.0-24a80c4c-f39c-5a44-ac6e-6503120fd2a7>, <https://example.org/feynman-diagrams/d4/e2.2-838f0d02-ffc3-53f2-95d1-d199ece319cc> .
+    fd:repeats <https://github.com/mrinaalr/sociotechnical-diagrams/data/d4/e1.0-7796954b-6999-57b6-99d1-614a19436f1d>, <https://github.com/mrinaalr/sociotechnical-diagrams/data/d4/e2.2-23d99978-297a-5562-99e3-c1e8335bd880> .

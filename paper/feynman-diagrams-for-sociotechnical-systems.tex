@@ -1,0 +1,415 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{fontspec}
+\setmainfont{Carlito}
+
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{decorations.pathmorphing,arrows.meta,calc}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{multicol}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{crimson}{HTML}{B22222}
+\definecolor{ink}{HTML}{222222}
+\definecolor{soft}{HTML}{F4E6E6}
+
+\color{ink}
+\titleformat{\section}{\large\bfseries\color{crimson}}{\thesection}{0.75em}{}
+\titlespacing*{\section}{0pt}{1.2ex}{0.6ex}
+\captionsetup{font=small,labelfont={bf,color=crimson}}
+\setlist{itemsep=1pt,topsep=3pt}
+
+% ---------------- diagram language ----------------
+\tikzset{
+  actor/.style={line width=1.1pt},
+  system/.style={line width=2.4pt, crimson!70},
+  contact/.style={line width=0.9pt, -{Latex[length=2mm]}},
+  wave/.style={line width=0.9pt, decorate, decoration={snake, amplitude=1.3pt, segment length=5.5pt}},
+  data/.style={line width=0.9pt, dashed, -{Latex[length=2mm]}},
+  control/.style={line width=0.9pt, double, double distance=1.4pt},
+  vertex/.style={circle, fill=ink, inner sep=1.5pt},
+  sysvertex/.style={circle, fill=crimson, inner sep=1.7pt},
+  region/.style={fill=soft, draw=crimson!35, rounded corners=3pt},
+  lbl/.style={font=\footnotesize},
+  plbl/.style={font=\scriptsize, crimson!85},
+  aff/.style={font=\scriptsize\itshape, fill=soft, inner sep=0.8pt},
+  cut/.style={line width=1.5pt, crimson},
+}
+% region: x1, x2, y-bottom, y-top, label
+\newcommand{\plat}[5]{\fill[region] (#1,#3) rectangle (#2,#4); \node[plbl,anchor=north] at ({(#1+#2)/2},#4) {#5};}
+% lines: y, label, x-end
+\newcommand{\aline}[3]{\draw[actor] (0,#1) -- (#3,#1); \node[lbl,anchor=east] at (-0.05,#1) {#2};}
+\newcommand{\sline}[3]{\draw[system] (0,#1) -- (#3,#1); \node[lbl,anchor=east,crimson] at (-0.05,#1) {#2};}
+% propagators: x, y-from, y-to, capability   (s-variants start on a system line)
+\newcommand{\pc}[4]{\node[vertex] (p) at (#1,#2) {}; \node[vertex] (q) at (#1,#3) {}; \draw[contact] (p) -- (q); \node[aff,anchor=west] at (#1+0.06,{(#2+#3)/2}) {#4};}
+\newcommand{\pt}[4]{\node[vertex] (p) at (#1,#2) {}; \node[vertex] (q) at (#1,#3) {}; \draw[wave] (p) -- (q); \node[aff,anchor=west] at (#1+0.1,{(#2+#3)/2}) {#4};}
+\newcommand{\pd}[4]{\node[vertex] (p) at (#1,#2) {}; \node[vertex] (q) at (#1,#3) {}; \draw[data] (p) -- (q); \node[aff,anchor=west] at (#1+0.06,{(#2+#3)/2}) {#4};}
+\newcommand{\pk}[4]{\node[vertex] (p) at (#1,#2) {}; \node[vertex] (q) at (#1,#3) {}; \draw[control] (p) -- (q); \node[aff,anchor=west] at (#1+0.08,{(#2+#3)/2}) {#4};}
+\newcommand{\spc}[4]{\node[sysvertex] (p) at (#1,#2) {}; \node[vertex] (q) at (#1,#3) {}; \draw[contact] (p) -- (q); \node[aff,anchor=west] at (#1+0.06,{(#2+#3)/2}) {#4};}
+\newcommand{\spd}[4]{\node[sysvertex] (p) at (#1,#2) {}; \node[vertex] (q) at (#1,#3) {}; \draw[data] (p) -- (q); \node[aff,anchor=west] at (#1+0.06,{(#2+#3)/2}) {#4};}
+\newcommand{\pds}[4]{\node[vertex] (p) at (#1,#2) {}; \node[sysvertex] (q) at (#1,#3) {}; \draw[data] (p) -- (q); \node[aff,anchor=west] at (#1+0.06,{(#2+#3)/2}) {#4};}
+% loop on a line at x,y with label; cut at x,y
+\newcommand{\lp}[3]{\draw[line width=0.9pt] (#1,#2) .. controls (#1+0.55,#2-0.55) and (#1+0.85,#2+0.15) .. (#1+0.3,#2); \node[font=\scriptsize] at (#1+0.78,#2-0.35) {#3};}
+\newcommand{\ct}[2]{\draw[cut] (#1-0.18,#2-0.2) -- (#1+0.18,#2+0.2); \node[font=\scriptsize\bfseries,crimson,anchor=east] at (#1-0.2,#2-0.12) {cut};}
+
+\newcommand{\diagram}[3]{%
+\begin{minipage}[t]{0.485\linewidth}\centering
+\begin{tikzpicture}[x=0.78cm,y=0.78cm]\path[use as bounding box] (-2.3,-1.85) rectangle (7.4,1.95);#1\end{tikzpicture}\\[-0.2em]
+\captionsetup{type=figure,font=footnotesize}
+\caption*{\textbf{\color{crimson}#2.} #3}
+\end{minipage}}
+
+\begin{document}
+
+% ================= COVER =================
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{3.2cm}
+{\color{crimson}\rule{\linewidth}{1.2pt}}\\[1.4cm]
+{\fontsize{30}{36}\selectfont\bfseries Feynman Diagrams for\\[0.25cm] Sociotechnical Systems\par}
+\vspace{1.4cm}
+{\color{crimson}\rule{\linewidth}{1.2pt}}\\[1.6cm]
+\begin{tikzpicture}[x=0.95cm,y=0.95cm]
+  \plat{1.0}{3.4}{-1.0}{1.75}{}
+  \plat{4.2}{7.0}{-1.0}{1.75}{}
+  \aline{1.2}{}{8}
+  \aline{-0.4}{}{8}
+  \pc{2.2}{1.2}{-0.4}{}
+  \pt{5.0}{-0.4}{1.2}{}
+  \pk{6.2}{1.2}{-0.4}{}
+\end{tikzpicture}
+\vfill
+{\large\bfseries Mrinaal Ramachandran\par}
+\vspace{0.2cm}
+{Research Fellow, Project VIC International\par}
+\vspace{0.6cm}
+{\color{crimson}December 2026\par}
+\vspace{1.2cm}
+{\footnotesize The views expressed are the author's own and do not necessarily reflect those of Project VIC International or its partners.\par}
+\end{titlepage}
+
+% ================= ABSTRACT =================
+\begin{center}{\large\bfseries\color{crimson} Abstract}\end{center}
+\vspace{-0.4em}
+\noindent
+Feynman diagrams turned particle interactions into pictures that physicists could draw on a napkin, compare at a glance, and reason about precisely. Sociotechnical systems, where people and technology act on one another, call for a notation of the same kind. Code review, a marketplace sale, a content takedown, a recommendation feed, and an extortion scheme can each be expressed through the same small set of capabilities (message, share, pay, recommend, report), yet each is described in its own literature with its own vocabulary. This paper presents a diagrammatic language for technology-mediated processes: lines for actors and software, regions for platforms, and propagators labeled by capability for every interaction, under a grammar whose first five rules decide which drawings are well formed. A sixth rule draws interventions in the same notation as cuts, so a single diagram shows how a process unfolds and which interactions each intervention removes. Seven diagrams, spanning cooperation, exchange, protection, design, and misuse, are drawn in one grammar and pass its mechanical checker. Every symbol maps onto the CASE/UCO and Crimes Against Children ontologies, and all seven diagrams serialize to data graphs that validate against UCO and CASE. A PROV-O binding carries the same diagrams into a general-purpose standard, and the language extends to other vocabularies through bindings of the same form.
+
+
+% ================= 1 =================
+\section{Introduction}
+
+Technology-mediated processes have relational structure. One party reaches another through a capability a platform provides, something passes between them, the exchange repeats, moves to a second platform, and settles or escalates. A narrative flattens that structure into a paragraph, and classification flattens it further into labels. Two processes filed under different labels can share the same skeleton, and two filed under the same label can have entirely different mechanics.
+
+
+The term \emph{sociotechnical} comes from studies of British coal mining, where new machinery succeeded only when the social organization of the pit was redesigned along with it~\cite{trist1951}. The insight carries to platforms: users, operators, and software form one system, and its behavior belongs to neither half alone. Feynman's diagrams for quantum electrodynamics showed that a handful of drawn primitives, combined under a few rules, could make every interaction a theory allowed visible and comparable~\cite{feynman1949}. This paper brings the two together. Time runs left to right. Actors are lines. Platforms are regions. Every interaction is a propagator between two lines inside a region, and every interaction names the capability that carried it, in the sense of an affordance~\cite{gibson1979,afh2026}.
+
+Several notations already draw interaction over time. Sequence diagrams order messages between participants~\cite{msc2011}, BPMN and Petri nets model workflows~\cite{bpmn2011,petri1962}, process calculi such as the $\pi$-calculus give communicating systems a formal algebra~\cite{milner1999}, attack trees decompose an adversary's goal into steps~\cite{schneier1999}, crime scripts break an offense into stages~\cite{cornish1994}, and string diagrams turn quantum processes into a computable graphical algebra~\cite{coecke2011}. The language here borrows from each and unifies four properties in a single notation: every interaction is mediated by a named platform capability, platforms are regions that lines must cross, interventions are cuts written into the grammar, and every symbol maps onto an investigative data standard. A sequence diagram with typed messages would recover part of this; here, capabilities, platform regions, and cuts are primitives rather than annotations.
+
+The language gives the kinematics of technology-mediated processes, the set of interactions that can be represented as well formed, and leaves their dynamics (order, frequency, and likelihood) to analysis built on top of it. The language is also neutral by construction. A pull request and an extortion demand are drawn with the same symbols, and the difference between them lives in the diagram's structure. 
+
+
+% ================= 2 =================
+\section{Vocabulary}
+\label{sec:vocab}
+
+\textbf{Lines.} An \emph{actor line} is a person or organization moving forward in time. A \emph{system line} is software acting on its own account, such as a recommender, a continuous-integration bot, or a trading interface, drawn at twice the weight of an actor line so that the distinction survives monochrome printing.
+
+
+\textbf{Interactions.} An interaction is a \emph{propagator} drawn between two lines at a single moment. Its two endpoints are \emph{vertices}, and an endpoint on a system line is drawn as a system vertex. Propagators come in four kinds: \emph{contact} (arrow), one line reaching another; \emph{transfer} (wave), money, content, code, or credentials changing hands; \emph{data} (dashed), information about one line flowing to another; and \emph{control} (double line), one line constraining what another can do. The kind records what an interaction does, separately from the feature that carried it.
+
+
+\textbf{Capabilities.} Every interaction is labeled with the platform \emph{capability} that carried it, a concrete feature such as \emph{message}, \emph{payment}, \emph{merge}, or \emph{feed}. Capabilities are typed terms. The CAC ontology defines eight high-level affordances as subclasses of \texttt{cacontology-platforms:PlatformAffordance}: Anonymity, ContactDiscovery, Coordination, DistributionInfrastructure, Ephemerality, UnmonitoredCommunication, CoercionLeverage, and GenerativeSynthesis. A capability is typed under one of these, and a capability outside all eight, such as \emph{merge} or \emph{rating}, enters as a direct subclass of \texttt{PlatformAffordance} itself. The set of capabilities $C$ grows by subclassing while the symbols of the language stay fixed.
+
+
+
+\textbf{Regions.} Regions are platforms, any software system that mediates interaction. A line crossing a region boundary marks \emph{migration}.
+
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[x=1cm,y=0.85cm]
+  \draw[actor] (0,2) -- (1.8,2); \node[lbl,anchor=west] at (2.0,2) {actor line};
+  \draw[system] (0,1.3) -- (1.8,1.3); \node[lbl,anchor=west] at (2.0,1.3) {system line};
+  \draw[contact] (0,0.6) -- (1.8,0.6); \node[lbl,anchor=west] at (2.0,0.6) {contact};
+  \draw[wave] (0,-0.1) -- (1.8,-0.1); \node[lbl,anchor=west] at (2.0,-0.1) {transfer};
+  \draw[data] (5,2) -- (6.8,2); \node[lbl,anchor=west] at (7.0,2) {data};
+  \draw[control] (5,1.3) -- (6.8,1.3); \node[lbl,anchor=west] at (7.0,1.3) {control};
+  \fill[region] (5.6,0.35) rectangle (6.2,0.85); \node[lbl,anchor=west] at (7.0,0.6) {platform region};
+  \node[vertex] at (5.75,-0.1) {}; \node[sysvertex] at (6.05,-0.1) {}; \node[lbl,anchor=west] at (7.0,-0.1) {vertex, system vertex};
+  \draw[cut] (10.2,1.8) -- (10.55,2.2); \node[lbl,anchor=west] at (10.8,2) {cut};
+  \draw[actor] (10,1.3) -- (10.3,1.3); \lp{10.3}{1.3}{$\ast$} \node[lbl,anchor=west] at (11.4,1.3) {loop};
+\end{tikzpicture}
+\vspace{-0.3em}
+\caption{The vocabulary.}
+\label{fig:vocab}
+\end{figure}
+\vspace{-0.6em}
+
+% ================= 3 =================
+\section{Grammar}
+\label{sec:grammar}
+
+A \emph{sociotechnical diagram} is a drawing governed by six rules.
+
+
+\begin{enumerate}[label=\textbf{R\arabic*.}, leftmargin=2.2em]
+  \item \textbf{Time.} Time runs left to right, and no line runs backwards.
+  \item \textbf{Interaction.} Every propagator joins two distinct lines at a single moment.
+  \item \textbf{Capability.} Every propagator carries exactly one capability from $C$ and lies inside exactly one region.
+  \item \textbf{Migration.} Both lines of a propagator occupy its region at that moment, and a line enters a new region only by crossing its boundary.
+  \item \textbf{Loop.} A repeated exchange is drawn once and closed with a loop, labeled with a count or $\ast$ for open-ended repetition.
+  \item \textbf{Cut.} An intervention is a cut across a propagator, or across a line at a moment. The vertices downstream of the cut, along every line that passes through it, are removed from the drawing.
+\end{enumerate}
+
+\textbf{Formal statement.} A diagram is a finite set of events with a typing of its lines. Each event is a tuple \[e=(t,\,a,\,b,\,\pi,\,c,\,r)\] of a time $t$, a source line $a$, a target line $b\neq a$, a propagator kind $\pi$ (contact, transfer, data, or control), a capability $c\in C$, and a region $r$. Each line is typed \emph{actor} or \emph{system} and carries the ordered sequence of regions it occupies, so R4 requires that $a$ and $b$ both occupy $r$ at time $t$. A loop marks a subsequence of events as repeatable, with a count or $\ast$. Rules R1 to R5 are then constraints on this structure, and deciding whether a drawing is a diagram is a mechanical check, implemented in a checker that accompanies the paper. A diagram holds only the events of one process, so downstream is reachability within that process: an event $e'$ lies \emph{downstream} of $e$ when $e'$ occurs later than $e$ on a line that $e$ touches, closed transitively. Reachability in a drawn process is structural and weaker than causal dependence. A cut on $e$ removes $e$ and everything downstream of it, and a cut on a line at time $t$ removes every later event on that line together with its downstream events.
+
+
+Diagrams compose in two ways. \emph{Sequential composition} glues two diagrams along a shared line, so the end of one becomes the start of the next; D7 below is a phishing diagram on email glued along the actor line to an account-control diagram. \emph{Parallel composition} sets disjoint diagrams side by side. Rule R6 turns a description into a counterfactual: draw the process, cut one interaction, and read off what the drawing loses. A cut is a syntactic marker. It removes the drawn downstream structure on the assumption that no compensating path opens, and it treats a blocked capability the same as one that never existed. Rerouting, partial effects, and estimates of what an intervention actually changes belong to the dynamics layered on the diagrams. Cuts come in two kinds. An \emph{internal} cut is performed by a line inside the diagram and follows a control propagator from that line, as the operator's suspension in D3 does. An \emph{external} cut is placed by the analyst as a counterfactual, as in D5 and D7.
+
+
+% ================= 4 =================
+\section{Seven Diagrams}
+\label{sec:cases}
+
+Seven processes test whether one grammar spans the range of sociotechnical life. Three are cooperative or protective, one is driven by design, and three are forms of misuse. Each draws the canonical form of a process as documented in a public source, with people appearing only by role.
+
+
+\vspace{0.6em}
+\noindent
+\diagram{%
+  \plat{0.3}{6.9}{-1.75}{1.9}{code host}
+  \aline{1.2}{contributor}{7.2}
+  \aline{0}{maintainer}{7.2}
+  \sline{-1.2}{CI}{7.2}
+  \pt{1.0}{1.2}{0}{PR}
+  \spd{2.3}{-1.2}{0}{checks}
+  \pc{3.6}{0}{1.2}{review}
+  \lp{4.7}{1.2}{$\ast$}
+  \pt{5.7}{1.2}{0}{merge}
+}{D1. Code collaboration}{A change is proposed, checked by software, reviewed and revised in a loop, and merged~\cite{githubpr}.}%
+\hfill
+\diagram{%
+  \plat{0.3}{2.9}{-0.55}{1.9}{marketplace}
+  \plat{3.3}{5.0}{-0.55}{1.9}{payments}
+  \plat{5.4}{6.9}{-0.55}{1.9}{marketplace}
+  \aline{1.2}{seller}{7.2}
+  \aline{0}{buyer}{7.2}
+  \pc{0.8}{1.2}{0}{listing}
+  \pc{2.3}{0}{1.2}{message}
+  \pt{4.1}{0}{1.2}{payment}
+  \pd{6.1}{0}{1.2}{rating}
+}{D2. Peer-to-peer sale}{A listing draws a message, payment moves on a second platform, and the exchange closes with a rating.}
+
+\vspace{0.5em}
+\noindent
+\diagram{%
+  \plat{0.3}{6.9}{-1.75}{1.9}{platform}
+  \aline{1.2}{account}{4.6}
+  \aline{0}{user}{7.2}
+  \aline{-1.2}{operator}{7.2}
+  \pc{1.0}{1.2}{0}{post}
+  \pd{2.3}{0}{-1.2}{report}
+  \pk{3.6}{-1.2}{1.2}{moderation}
+  \ct{4.6}{1.2}
+}{D3. Report and takedown}{A user reports an account, the operator suspends it, and the cut ends the account's line~\cite{dsa2022}.}%
+\hfill
+\diagram{%
+  \plat{0.3}{6.9}{-0.55}{1.9}{feed}
+  \sline{1.2}{recommender}{7.2}
+  \aline{0}{user}{7.2}
+  \pds{1.0}{0}{1.2}{history}
+  \spc{2.2}{1.2}{0}{feed}
+  \lp{3.4}{0}{$\ast$}
+  \spc{4.8}{1.2}{0}{push}
+  \pds{6.0}{0}{1.2}{like}
+}{D4. Recommendation loop}{Software acts on the user with no human acting line, and engagement feeds the next recommendation~\cite{mdl3047}.}
+
+\vspace{0.5em}
+\noindent
+\diagram{%
+  \plat{0.3}{2.5}{-0.55}{1.9}{social}
+  \plat{2.9}{6.9}{-0.55}{1.9}{messaging}
+  \aline{1.2}{actor}{7.2}
+  \aline{0}{target}{7.2}
+  \pc{1.3}{1.2}{0}{message}
+  \pt{3.2}{0}{1.2}{image}
+  \pk{4.3}{1.2}{0}{message}
+  \pt{5.8}{0}{1.2}{payment}
+  \lp{6.1}{0}{$\ast$}
+  \ct{3.2}{0.3}
+}{D5. Financial sextortion}{Contact on one platform, migration, a shared image, threat, and a payment loop. Cutting the transfer removes all that follows~\cite{fbi2022}.}%
+\hfill
+\diagram{%
+  \plat{0.3}{2.0}{-1.75}{1.9}{dating}
+  \plat{2.4}{4.1}{-1.75}{1.9}{messaging}
+  \plat{4.5}{6.9}{-1.75}{1.9}{fake exchange}
+  \aline{1.2}{actor}{7.2}
+  \aline{0}{target}{7.2}
+  \sline{-1.2}{app}{7.2}
+  \pc{1.1}{1.2}{0}{match}
+  \pc{2.7}{1.2}{0}{message}
+  \lp{3.2}{0}{$\ast$}
+  \spd{5.1}{-1.2}{0}{dashboard}
+  \pt{6.2}{0}{1.2}{deposit}
+}{D6. Relationship investment fraud}{Trust built in a loop across two platforms, then software controlled by the actor displays false gains that draw deposits~\cite{fincen2023}.}
+
+\vspace{0.5em}
+\noindent
+\diagram{%
+  \plat{0.3}{2.9}{-1.75}{1.9}{email}
+  \plat{3.3}{6.9}{-1.75}{1.9}{account platform}
+  \aline{1.2}{actor}{7.2}
+  \aline{0}{target}{7.2}
+  \aline{-1.2}{contacts}{7.2}
+  \pc{1.0}{1.2}{0}{email}
+  \pt{2.1}{0}{1.2}{form}
+  \pk{3.9}{1.2}{0}{recovery}
+  \pc{5.6}{1.2}{-1.2}{message}
+  \lp{5.8}{-1.2}{$\ast$}
+  \ct{2.1}{0.3}
+}{D7. Account takeover}{Phished credentials let the actor lock out the target and message the target's contacts. A cut on the credential transfer, such as a second factor, removes the rest.}%
+\hfill
+\begin{minipage}[t]{0.485\linewidth}
+\vspace{0.2em}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}lXl@{}}
+\toprule
+ & \textbf{Form} & \textbf{Acting line} \\
+\midrule
+D1 & cooperation & actors, system \\
+D2 & exchange & actors \\
+D3 & protection & operator \\
+D4 & design & system \\
+D5 & misuse & actor \\
+D6 & misuse & actor, system \\
+D7 & misuse & actor \\
+\bottomrule
+\end{tabularx}
+\end{minipage}
+
+% ================= 5 =================
+\section{Diagrams to Data}
+\label{sec:data}
+
+Every symbol maps onto existing standards. Table~\ref{tab:mapping} maps the vocabulary onto the Unified Cyber Ontology (UCO~1.5.0), the Cyber-investigation Analysis Standard Expression (CASE~1.5.0)~\cite{casey2017}, and the Crimes Against Children ontology (CAC~3.1.0)~\cite{cac2026}. New capabilities are declared in the language's own vocabulary as subclasses of CAC's \texttt{PlatformAffordance}, the one affordance class among the three standards, with the parent class carrying no implication of offense. Each interaction becomes a \texttt{uco-action:Action} whose performer is its source line, whose participant is its target line, whose object is what passes between them, and whose instruments are its region and its capability.
+
+
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.0}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Symbol} & \textbf{Class (and key properties)} \\
+\midrule
+Actor line & \texttt{uco-identity:Person}, \texttt{uco-identity:Organization}; part via \texttt{uco-role:Role} \\
+System line & \texttt{uco-observable:Application} \\
+Region & \texttt{cacontology-platforms:SocialMediaPlatform}, \texttt{GamePlatform}, \texttt{OnlineDatingPlatform}, \texttt{VideoStreamingPlatform}; otherwise \texttt{uco-observable:ObservableObject} \\
+Interaction & \texttt{uco-action:Action} (performer, participant, object, instrument, startTime) \\
+Capability & \texttt{cacontology-platforms:PlatformAffordance} as an \texttt{action:instrument}, with the eight high-level affordances and any new capability as subclasses; on a misused interaction, \texttt{cacontology-platforms:AffordanceMisuse} (affordanceClass, platform, enablesTransitionFrom, enablesTransitionTo) \\
+Contact & \texttt{uco-observable:Message} as the \texttt{action:object} \\
+Transfer & \texttt{uco-action:Action} with the moved \texttt{uco-observable:ObservableObject} as \texttt{action:object}; payment via \texttt{cacontology-infrastructure:PaymentProcessing} as \texttt{action:instrument} \\
+Data & \texttt{uco-core:Relationship} (source, target, kindOfRelationship) \\
+Control & \texttt{uco-action:Action} performed by the controlling line; in misuse, \texttt{cacontology-sextortion:ThreatMechanism}; \texttt{cacontology-abduction:ThreatBasedControl} \\
+Migration & \texttt{cacontology-platforms:ChannelMigrationEvent} (fromPlatform, toPlatform) \\
+Loop & \texttt{uco-action:ActionPattern}; escalating loops as \texttt{cacontology-grooming:EscalationPattern} \\
+Time & \texttt{uco-action:startTime}; \texttt{cacontology-temporal:EventSequence} \\
+Cut & \texttt{cacontology-synthesis:InterventionLocus} as the target; \texttt{case-investigation:InvestigativeAction} when enforcement carries it out \\
+\bottomrule
+\end{tabularx}
+\caption{Each symbol and its class in UCO 1.5.0, CASE 1.5.0, and CAC 3.1.0.}
+\label{tab:mapping}
+\end{table}
+
+To test the mapping, all seven diagrams were serialized to RDF and validated with pySHACL under RDFS inference against the pinned shapes, setting aside CAC SPARQL constraints that do not parse. All seven conform to UCO 1.5.0 and CASE 1.5.0. Against the CAC 3.1.0 module shapes, D1, D3, and D4 conform, and D2, D5, D6, and D7 fail only constraints that ask for content the grammar does not draw: offense phases around each misuse and migration, a rationale for each migration, and the components of a payment service, alongside shapes that fire on every event regardless of the data. The sale in D2 fails for the same reason as the extortion in D5, since CAC's migration class presumes an offense, and the rationale it asks for is a motive, which Section~\ref{sec:limits} places outside the language. A SPARQL query over the seven graphs for a capability that carries contact and later control returns D5 alone, so the signature discussed in Section~\ref{sec:discussion} runs as a query.
+
+
+The mapping also shows where the standards end. CAC names no platform class for a code host, marketplace, payment service, email, or messaging application, so those regions fall back to UCO. A system line acting on a person, as in D4, has no dedicated class in any of the three ontologies, and the affordance class itself, general to every platform, sits in a crime-specific ontology. Each gap marks a place where the standards could grow.
+
+% ================= 6 =================
+\section{Extending the Language}
+\label{sec:extend}
+
+The formal statement is parametric, or written so its rules can be applied unchanged as the sets of line types, propagator kinds $\Pi$, capabilities $C$, and region types grow. The rules test only membership in these sets, so extending a set only adds diagrams and leaves every existing diagram valid. The internal-cut convention keeps its meaning as long as control remains in $\Pi$.
+
+Extensions can enter at three points. A new capability enters as a subclass of a high-level affordance, or of \texttt{PlatformAffordance} itself when none fits. A new line or region type, such as a payment network, enters with a typing and a home class. A new propagator kind enters with a glyph and an endpoint constraint: a \emph{broadcast} kind, one post reaching many readers at once, joins a line to a collective \emph{audience} line with no vertex per reader, so R2 holds unchanged. A domain \emph{profile} adds rules instead of symbols, as a fraud profile might require every transfer to sit in a payment region. Profiles only restrict, so every profile diagram remains a base diagram, and the checker, cuts, and queries written for the base run on it unchanged.
+
+
+
+The mapping to data is one binding among many. A binding assigns each symbol a class in a target ontology, serializes each event tuple under that assignment, and validates the result against the target's shapes where it publishes them, reporting failures as gaps in the standard, as Section~\ref{sec:data} does for CAC. A general-purpose binding to the W3C provenance ontology PROV-O~\cite{prov2013} follows the same recipe: actor lines become \texttt{prov:Person}, system lines \texttt{prov:SoftwareAgent}, each interaction a \texttt{prov:Activity} associated with both lines by role, and transferred content a \texttt{prov:Entity}, while loops, cuts, and migration have no PROV class and stand as its gaps. Threat-intelligence and platform-governance vocabularies can host the same diagrams through bindings of their own.
+
+
+% ================= 7 =================
+\section{What the Grammar Cannot Draw}
+\label{sec:limits}
+
+
+A grammar earns its rules by what they exclude. Three kinds of process fall outside this representation, each excluded by a specific rule.
+
+\textbf{Interactions without a capability.} Rule R3 places every interaction inside a region and attaches a capability to it. A meeting in a parking lot, a handoff of cash, or a threat spoken face to face has no region to sit in, so it cannot become an interaction. The grammar marks the edge of the technological record instead: a line that leaves its last region continues as a bare line, and whatever happens along it stays undrawn.
+
+
+\textbf{Motive.} Lines carry no internal state. A diagram records who acted, through which capability, and in what order, and the same drawing stands for an honest exchange and a deceptive one when their moves coincide. Intent and belief belong to the people behind the lines.
+
+
+\textbf{Diffuse, continuous effects.} Rule R2 requires an interaction at a single moment. Anxiety that accumulates from social comparison over months of scrolling arises from thousands of exposures with no single interaction that carries it. The grammar draws each exposure, as the loop in D4 does, and the change in the person has no interaction of its own.
+
+
+% ================= 7 =================
+\section{Discussion}
+\label{sec:discussion}
+
+
+Across these seven, migration appears in the sale, extortion, fraud, and takeover examples, so crossing platforms can be an ordinary move of sociotechnical life, while a scheme is defined by what happens after the crossing. At the coarse level, skeletons collide. Code review in D1 and fraud in D6 both read as contact, then loop, then transfer. The typed lines pull them apart: in D1 the system line reports to the party who receives the transfer, and in D6 to the party who pays, so two processes with one topology separate once their lines and propagators are fully typed. Control separates protection from misuse most clearly, because it runs from the operator in D3 and from the actor in D5 and D7, and the same symbol on a different line reverses the meaning of the process.
+
+
+The grammar also gives misuse a structural signature. In D5 the threat travels through the same \emph{message} capability that opened contact, and only the propagator changes, from contact to control. In D7 the actor's messages to the target's contacts ride on the target's own account. The signature is a change in the propagator a capability carries: the capability that carries contact in one interaction carries control in the next. Whether that change is misuse depends on context the grammar leaves out (Section~\ref{sec:limits}). The signature marks where to look, and CAC's \texttt{AffordanceMisuse} class records the judgment once it is made.
+
+In D5 and D7, among propagator cuts that leave the opening contact in place, the one that removes the most falls on the first transfer, where something changes hands: the shared image in D5, the phished credential in D7. D4 places the acting side entirely on a system line, so the most direct cuts fall on that line or on the interactions it emits, which makes much of the intervention a question of design.
+
+
+\textbf{Limitations.} The grammar defines well-formed diagrams without transition semantics or equivalence, and each diagram draws a canonical process from a public description; testing against case records is left to the companion analysis.
+
+
+% ================= 7 =================
+\section{Conclusion}
+
+A small vocabulary of lines, vertices, and regions, held together by six rules, draws cooperation, exchange, protection, design, and misuse in one notation, and every symbol maps onto existing investigative standards. The diagrams make visible the structure that narratives flatten, and they turn the question of where to intervene into a question about where in the diagram to place a cut. In the terms of mechanics, the language supplies the kinematics of technology-mediated processes, and the dynamics (which interactions occur, in what order, and how often) are left to the companion analysis on the mechanics of exploitation, built from observed trajectories. Because the vocabulary, rules, and bindings extend independently, other fields can carry the language into their own standards, and the grammar that describes misuse can guide the design of platforms where harmful paths are harder to draw.
+
+
+% ================= REFERENCES =================
+\begin{multicols}{2}\begin{thebibliography}{99}
+\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}\setlength{\parskip}{0pt}
+\scriptsize
+\bibitem{feynman1949} R.~P. Feynman. Space-time approach to quantum electrodynamics. \emph{Physical Review}, 76(6):769--789, 1949.
+\bibitem{trist1951} E.~L. Trist and K.~W. Bamforth. Some social and psychological consequences of the longwall method of coal-getting. \emph{Human Relations}, 4(1):3--38, 1951.
+\bibitem{cornish1994} D.~B. Cornish. The procedural analysis of offending and its relevance for situational prevention. \emph{Crime Prevention Studies}, 3:151--196, 1994.
+\bibitem{msc2011} ITU-T. \emph{Recommendation Z.120: Message Sequence Chart (MSC)}. International Telecommunication Union, 2011.
+\bibitem{bpmn2011} Object Management Group. \emph{Business Process Model and Notation (BPMN)}, Version~2.0, 2011.
+
+\bibitem{petri1962} C.~A. Petri. \emph{Kommunikation mit Automaten}. PhD thesis, Technische Hochschule Darmstadt, 1962. Schriften des Instituts f\"ur Instrumentelle Mathematik, Nr.~2, Bonn.
+
+
+\bibitem{milner1999} R.~Milner. \emph{Communicating and Mobile Systems: The $\pi$-Calculus}. Cambridge University Press, 1999.
+\bibitem{schneier1999} B.~Schneier. Attack trees. \emph{Dr. Dobb's Journal}, 24(12), 1999.
+\bibitem{coecke2011} B.~Coecke and R.~Duncan. Interacting quantum observables: categorical algebra and diagrammatics. \emph{New Journal of Physics}, 13:043016, 2011.
+\bibitem{gibson1979} J.~J. Gibson. \emph{The Ecological Approach to Visual Perception}. Houghton Mifflin, 1979.
+\bibitem{afh2026} M.~Ramachandran. Affordances for Harm: How Offenders Misuse Platform Capabilities to Exploit Children, and Where to Intervene. Version~2, Zenodo, November 2026. \url{https://doi.org/10.5281/zenodo.24613637}
+\bibitem{casey2017} E.~Casey, S.~Barnum, R.~Griffith, J.~Snyder, H.~van Beek, and A.~Nelson. Advancing coordinated cyber-investigations and tool interoperability using a community developed specification language. \emph{Digital Investigation}, 22:14--45, 2017.
+\bibitem{cac2026} Project VIC International. Crimes Against Children Ontology, version 3.1.0. \url{https://github.com/Project-VIC-International/CAC-Ontology}, 2026.
+\bibitem{prov2013} T.~Lebo, S.~Sahoo, and D.~McGuinness. PROV-O: The PROV Ontology. W3C Recommendation, 2013.
+\bibitem{githubpr} GitHub. About pull requests. GitHub Docs.
+\bibitem{dsa2022} Regulation (EU) 2022/2065 (Digital Services Act), Article 16, notice and action mechanisms, 2022.
+\bibitem{mdl3047} \emph{In re Social Media Adolescent Addiction/Personal Injury Products Liability Litigation}, MDL No.~3047 (N.D. Cal.).
+\bibitem{fbi2022} Federal Bureau of Investigation. FBI and partners issue national public safety alert on financial sextortion schemes. December 2022.
+\bibitem{fincen2023} Financial Crimes Enforcement Network. Alert on prevalent virtual currency investment fraud schemes commonly referred to as ``pig butchering.'' FIN-2023-Alert005, September 2023.
+\end{thebibliography}\end{multicols}
+
+\end{document}
